@@ -16,7 +16,7 @@ class StatusIndicatorWidget extends StatelessWidget {
   final bool _spreadBetween;
   ///
   const StatusIndicatorWidget({
-    Key? key,
+    super.key,
     required Widget indicator,
     Widget? caption,
     Alignment alignment = Alignment.centerLeft,
@@ -31,8 +31,7 @@ class StatusIndicatorWidget extends StatelessWidget {
     _alignment = alignment,
     _width = width,
     _height = height,
-    _disabled = disabled,
-    super(key: key);
+    _disabled = disabled;
   //
   @override
   Widget build(BuildContext context) {
@@ -63,7 +62,7 @@ class StatusIndicatorWidget extends StatelessWidget {
     final mainAxisSize = _spreadBetween ? MainAxisSize.max : MainAxisSize.min;
     final inbetweenSpace = _spreadBetween ? Expanded(
         child: ConstrainedBox(
-            constraints: BoxConstraints(minWidth: padding)
+            constraints: BoxConstraints(minWidth: padding),
           ),
       ) 
       : SizedBox(width: padding); 

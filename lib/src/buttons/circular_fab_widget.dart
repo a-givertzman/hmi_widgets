@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import 'package:vector_math/vector_math_64.dart';
 ///
 class CircularFabWidget extends StatefulWidget {
   final Widget _icon;
@@ -11,7 +12,7 @@ class CircularFabWidget extends StatefulWidget {
   final ShapeBorder? _shape;
   ///
   const CircularFabWidget({
-    Key? key,
+    super.key,
     required Widget icon,
     required List<Widget> children,
     double buttonSize = 60.0,
@@ -26,8 +27,7 @@ class CircularFabWidget extends StatefulWidget {
     _fwdAnimationDuration = fwdAnimationDuration,
     _revAnimationDuration = revAnimationDuration,
     _radius = radius,
-    _shape = shape,
-    super(key: key);
+    _shape = shape;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -111,7 +111,7 @@ class _CircularFabWidgetState extends State<CircularFabWidget> with TickerProvid
       children: [
         ..._children.map<Widget>((child) {
           return buildFab(child);
-        }).toList(),
+        }),
         menuButton,
       ],
     );
@@ -157,7 +157,7 @@ class FlowMenuDelegate extends FlowDelegate {
     const xStart = 0; //size.width - _buttonSize;
     const yStart = 0; //size.height - _buttonSize;
     final count = context.childCount;
-    for (int i = 0; i < count; i++) {
+    for (var i = 0; i < count; i++) {
       final isLastItem = i == count - 1;
       double setValue(double v) => isLastItem ? 0.0 : v;
       final radius = _radius * _animationController.value;
@@ -166,18 +166,19 @@ class FlowMenuDelegate extends FlowDelegate {
       final x = xStart + setValue(radius * cos(alpha)) + _padding * 0;
       // final y = setValue(0.0);
       final y = yStart + setValue(radius * sin(alpha))+ _padding * 0;
+      final scalingFactor = isLastItem 
+        ? max(_animationController.value, 0.9)
+        : max(_animationController.value, 0.5);
       context.paintChild(
         i,
         transform: Matrix4.identity()
-          ..translate(x, y)
-          ..translate(_buttonSize / 2, _buttonSize / 2)
+          ..translateByVector2(Vector2(x,y))
+          ..translateByVector2(Vector2(_buttonSize / 2, _buttonSize / 2))
           ..rotateZ(isLastItem 
             ? ((_animationController.value) * pi * 2)
             : 0.0,)
-          ..scale(isLastItem 
-            ? max(_animationController.value, 0.9)
-            : max(_animationController.value, 0.5),)
-          ..translate(-_buttonSize / 2, -_buttonSize / 2),
+          ..scaleByDouble(scalingFactor, scalingFactor, scalingFactor, 1.0)
+          ..translateByVector2(Vector2(-_buttonSize / 2, -_buttonSize / 2)),
         opacity: isLastItem ? 1.0 : _animationController.value,
       );
     }

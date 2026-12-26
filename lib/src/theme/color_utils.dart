@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 ///   но темнее если 0 < shift < 1.0,
 ///   или светлее если shift > 1.0,
 Color colorShiftLightness(Color color, double factor) {
-  assert(factor >= 0);
+  assert(factor >= 0, 'factor must be greater than or equal to 0');
   final hslColor = HSLColor.fromColor(color);
   final lightness = hslColor.lightness * factor;
   if (lightness < 0) return hslColor.withLightness(0).toColor();

@@ -4,10 +4,10 @@ class HomeMenuButton extends StatelessWidget {
   final String text;
   final void Function()? onPressed;
   const HomeMenuButton({
-    Key? key,
+    super.key,
     required this.text,
     this.onPressed,
-  }) : super(key: key);
+  });
   //
   @override
   Widget build(BuildContext context) {

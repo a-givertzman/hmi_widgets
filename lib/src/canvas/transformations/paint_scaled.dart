@@ -65,7 +65,7 @@ class PaintScaled implements PaintItem {
     PaintJoined(
       items
         .map((item) => (item, Offset.zero))
-        .toList()
+        .toList(),
     ),
     scaling: scaling,
   );
@@ -73,7 +73,7 @@ class PaintScaled implements PaintItem {
   @override
   Path path(Size size) {
     final transformationMatrix =  Matrix4.identity()
-      ..scale(_scaling.dx, _scaling.dy);
+      ..scaleByDouble(_scaling.dx, _scaling.dy, _scaling.dx, 1.0);
     return _item.path(size).transform(transformationMatrix.storage);
   }  
   //

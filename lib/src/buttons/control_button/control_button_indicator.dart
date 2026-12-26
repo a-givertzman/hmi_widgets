@@ -12,19 +12,18 @@ class ControlButtonIndicator extends StatefulWidget {
   final Color? _captionColor;
   ///
   const ControlButtonIndicator({
-    Key? key,
-      Stream<DsDataPoint<num>>? stream,
-      required List<String> stateValues,
-      String? caption,
-      Color? stateColor,
-      Color? captionColor,
+    super.key,
+    Stream<DsDataPoint<num>>? stream,
+    required List<String> stateValues,
+    String? caption,
+    Color? stateColor,
+    Color? captionColor,
   }) : 
     _stream = stream,
     _caption = caption,
     _stateValues = stateValues,
     _stateColor = stateColor,
-    _captionColor = captionColor,
-    super(key: key);
+    _captionColor = captionColor;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -51,8 +50,8 @@ class _ControlButtonIndicatorState extends State<ControlButtonIndicator> with Ti
   static const _stateTextScaleFactor = 1.4;
   DsDataPoint<num>? _point;
   num _stateIndex = - 1;
-  String _stateText = '';
-  bool _isUpdated = false;
+  var _stateText = '';
+  var _isUpdated = false;
   ///
   _ControlButtonIndicatorState({
       required Stream<DsDataPoint<num>>? stream,
@@ -149,7 +148,7 @@ class _ControlButtonIndicatorState extends State<ControlButtonIndicator> with Ti
                 child: Text(
                   _stateText,
                   style: stateTextStyle.apply(color: color),
-                  textScaler: TextScaler.linear(_stateTextScaleFactor),
+                  textScaler: const TextScaler.linear(_stateTextScaleFactor),
                 ),
               ),
             ],

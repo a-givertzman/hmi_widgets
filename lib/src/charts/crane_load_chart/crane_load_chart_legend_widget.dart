@@ -12,7 +12,7 @@ class CraneLoadChartLegendWidget extends StatelessWidget {
   final double _colorMarkSize;
   ///
   const CraneLoadChartLegendWidget({
-    Key? key,
+    super.key,
     required SwlDataCache swlDataCache,
     required int swlIndex,
     required double width,
@@ -25,8 +25,7 @@ class CraneLoadChartLegendWidget extends StatelessWidget {
     _padding = padding,
     _margin = margin,
     _swlIndex = swlIndex, 
-    _colorMarkSize = colorMarkSize,
-    super(key: key);
+    _colorMarkSize = colorMarkSize;
   //
   @override
   Widget build(BuildContext context) {
@@ -67,7 +66,7 @@ class CraneLoadChartLegendWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${names.elementAt(i)}',
+                    names.elementAt(i),
                     softWrap: false,
                     overflow: TextOverflow.fade,
                     style: DefaultTextStyle.of(context).style.copyWith(

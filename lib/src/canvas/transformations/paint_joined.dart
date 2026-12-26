@@ -28,7 +28,7 @@ class PaintJoined implements PaintItem {
     List<(PaintItem, Offset)> items, {
     Paint? paint,
   }) :
-    assert(items.isNotEmpty),
+    assert(items.isNotEmpty, 'Items should not be empty'),
     _items = items,
     _paint = paint;
   //

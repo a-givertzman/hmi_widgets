@@ -8,7 +8,7 @@ import 'package:hmi_widgets/src/core/ds_data_stream_extract/ds_data_point_extrac
 import 'package:hmi_widgets/src/core/ds_data_stream_extract/ds_data_stream_extract.dart';
 import 'package:hmi_widgets/src/edit_field/show_unauthorized_editing_flushbar.dart';
 import 'package:hmi_widgets/src/theme/app_theme_colors_extension.dart';
-import 'oil_data.dart';
+import 'package:hmi_widgets/src/edit_field/network_dropdown_field/oil_data.dart';
 
 ///
 class NetworkDropdownFormField extends StatefulWidget {
@@ -31,7 +31,7 @@ class NetworkDropdownFormField extends StatefulWidget {
   /// - [allowedGroups] - list of user group names allowed to edit this field
   /// - [responseTimeout] - timeout in seconds to wait server response
   const NetworkDropdownFormField({
-    Key? key,
+    super.key,
     List<String> allowedGroups = const [],
     AppUserStacked? users,
     DsClient? dsClient,
@@ -52,8 +52,7 @@ class NetworkDropdownFormField extends StatefulWidget {
     _width = width,
     _oilData = oilData,
     _responseTimeout = responseTimeout,
-    _onUnauthorizedEdit = onUnauthorizedEdit,
-    super(key: key);
+    _onUnauthorizedEdit = onUnauthorizedEdit;
   //
   @override
   State<NetworkDropdownFormField> createState() => _NetworkDropdownFormFieldState(
@@ -76,15 +75,15 @@ class _NetworkDropdownFormFieldState extends State<NetworkDropdownFormField> {
   final _state = NetworkOperationState(isLoading: true);
   final OilData _oilData;
   final List<String> _allowedGroups;
-  late AppUserStacked? _users;
+  late final AppUserStacked? _users;
   final DsClient? _dsClient;
   final DsPointName? _writeTagName;
   final String? _responseTagName;
   final String? _labelText;
   final double _width;
-  void Function(BuildContext) _onUnauthorizedEdit;
+  final void Function(BuildContext) _onUnauthorizedEdit;
   final Duration _responseTimeout;
-  bool _accessAllowed = false;
+  var _accessAllowed = false;
   int? _dropdownValue;
   int? _initValue;
   List<String> _oilNames = [];
@@ -127,7 +126,7 @@ class _NetworkDropdownFormFieldState extends State<NetworkDropdownFormField> {
   @override
   Widget build(BuildContext context) {
     final width = _width;
-    final _dropMenuItemWidth = width * 0.7;
+    final dropMenuItemWidth = width * 0.7;
     final stateColors = Theme.of(context).stateColors;
     final dsClient = _dsClient;
     final responseTagName = _buildResponseTagName(_responseTagName,  _writeTagName);
@@ -151,7 +150,7 @@ class _NetworkDropdownFormFieldState extends State<NetworkDropdownFormField> {
           }
           return DropdownButtonFormField<int>(
             key: dropdownState,
-            value: _dropdownValue,
+            initialValue: _dropdownValue,
             onChanged: (newValue) {
               _log.debug('[.onChanged] value: $newValue');
               if (newValue != _initValue) {
@@ -173,7 +172,7 @@ class _NetworkDropdownFormFieldState extends State<NetworkDropdownFormField> {
               fillColor: Colors.transparent,
             ),
             alignment: AlignmentDirectional.centerEnd,
-            items: _buildDropdownMenuItems(context, _oilNames, _dropMenuItemWidth), 
+            items: _buildDropdownMenuItems(context, _oilNames, dropMenuItemWidth), 
           );
         },
       ),
@@ -214,8 +213,8 @@ class _NetworkDropdownFormFieldState extends State<NetworkDropdownFormField> {
         index, 
         DropdownMenuItem<int>(
           value: index,
-          child: SizedBox(width: width, child: Text(name, textAlign: TextAlign.center)),
           alignment: Alignment.center,
+          child: SizedBox(width: width, child: Text(name, textAlign: TextAlign.center)),
         ),
       );
     }).values.toList();

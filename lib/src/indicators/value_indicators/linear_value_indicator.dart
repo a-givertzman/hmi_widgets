@@ -5,7 +5,7 @@ import 'package:hmi_core/hmi_core_log.dart';
 import 'package:hmi_core/hmi_core_relative_value.dart';
 import 'package:hmi_widgets/src/theme/app_theme_colors_extension.dart';
 ///
-/// Линейный индикатор значения из потока [stream] <DsDataPoint<double>.
+/// Линейный индикатор значения из потока [stream] &lt;DsDataPoint&lt;double&gt;.
 /// Значение в потоке может изменяться в диапазоне [min]...[max].
 /// - Сигнализация выхода за нижнюю границу допустимого уровня, 
 /// если [low] не null и при значении в [stream] меньше [low]
@@ -37,7 +37,7 @@ class LinearValueIndicator extends StatelessWidget {
   final double _strokeWidth;
   ///
   LinearValueIndicator({
-    Key? key,
+    super.key,
     double min = 0,
     double max = 100,
     double? low,
@@ -51,8 +51,8 @@ class LinearValueIndicator extends StatelessWidget {
     double? width,
     double? height,
     String? title,
-    bool showValueText = true,
-    String valueUnit = '',
+    // bool showValueText = true,
+    // String valueUnit = '',
     int fractionDigits = 0,
     Color? lowColor,
     Color? alarmLowColor,
@@ -79,13 +79,12 @@ class LinearValueIndicator extends StatelessWidget {
     _width = width,
     _height = height,
     _onTheCard = onTheCard,
-    _cardPadding = cardPadding ?? 8.0,
-    super(key: key);
+    _cardPadding = cardPadding ?? 8.0;
   //
   @override
   Widget build(BuildContext context) {
     double value = 0;
-    String valueText = '';
+    var valueText = '';
     final title = _title;
     final lowColor = _lowColor ?? Theme.of(context).stateColors.lowLevel;
     final alarmLowColor = _alarmLowColor ?? Theme.of(context).stateColors.alarmLowLevel;
@@ -109,7 +108,7 @@ class LinearValueIndicator extends StatelessWidget {
         StreamBuilder<DsDataPoint<double>>(
           stream: _stream,
           builder: (context, snapshot) {
-            // TODO color behavior depanding on dataPoint.status to be implemented
+            // TODO(a-givertzman): color behavior depending on dataPoint.status to be implemented
             Color color = Theme.of(context).stateColors.on;
             if (snapshot.hasError) {
               color = Theme.of(context).stateColors.invalid;

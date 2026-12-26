@@ -78,8 +78,8 @@ class CraneLoadPointPainter extends CustomPainter {
           style: TextStyle(color: axisColor),
         ),
         textDirection: TextDirection.ltr,
-      );
-      textPainter.layout(
+      )
+      ..layout(
         maxWidth: size.width,
       );
       textPainter.paint(canvas, Offset(xItem.key.toDouble() - textPainter.size.width / 2, size.height * 0.97));
@@ -116,8 +116,8 @@ class CraneLoadPointPainter extends CustomPainter {
           style: TextStyle(color: axisColor),
         ),
         textDirection: TextDirection.ltr,
-      );
-      textPainter.layout(
+      )
+      ..layout(
         maxWidth: size.height,
       );
       textPainter.paint(canvas, Offset(0, size.height - yItem.key.toDouble() - textPainter.size.height * 0.5));
@@ -151,12 +151,12 @@ class CraneLoadPointPainter extends CustomPainter {
     required Iterable<double> pattern,
     required Paint paint,
   }) {
-    assert(pattern.length.isEven);
+    assert(pattern.length.isEven, 'Pattern length must be even');
     final distance = (p2 - p1).distance;
     final normalizedPattern = pattern.map((width) => width / distance).toList();
     final points = <Offset>[];
     double t = 0;
-    int i = 0;
+    var i = 0;
     while (t < 1) {
       points.add(Offset.lerp(p1, p2, t)!);
       t += normalizedPattern[i++];  // dashWidth
@@ -168,9 +168,9 @@ class CraneLoadPointPainter extends CustomPainter {
   }
   ///
   void _drawPoints(Canvas canvas, Size size, double pointSize) {
-    Paint paint = Paint();
+    var paint = Paint();
       // ..style = PaintingStyle.fill;
-    for (int i = 0; i < _points.length; i++) {
+    for (var i = 0; i < _points.length; i++) {
       paint = Paint()
         ..color = _colors[i]
         ..strokeCap = StrokeCap.round

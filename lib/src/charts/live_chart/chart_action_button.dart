@@ -20,7 +20,7 @@ class ChartActionButton extends StatelessWidget {
     return Container(
       decoration: ShapeDecoration(
       color: Theme.of(context).colorScheme.primary,
-      shape: CircleBorder(),
+      shape: const CircleBorder(),
     ),
       child: IconButton(
         tooltip: _tooltip,

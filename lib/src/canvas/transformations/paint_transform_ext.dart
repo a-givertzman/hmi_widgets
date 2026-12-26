@@ -48,7 +48,7 @@ extension PaintTransformExt on PaintItem {
   ///
   PaintItem transformAroundPoint(Offset point, {
       Offset scale = const Offset(1.0, 1.0),
-      Offset translation = const Offset(0.0, 0.0),
+      Offset translation = Offset.zero,
       double rotatationAngleRadians = 0.0,
   }) => PaintTransformed(
     child: this,

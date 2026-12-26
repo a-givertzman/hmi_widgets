@@ -8,7 +8,7 @@ class OnlyDigitsValidationCase implements ValidationCase {
   ///  Limit character set of valid text to only digits.
   /// 
   /// Usage:
-  /// ```
+  /// ```dart
   /// Validator(
   ///   cases: [
   ///     OnlyDigitsValidationCase(),
@@ -23,7 +23,7 @@ class OnlyDigitsValidationCase implements ValidationCase {
       final regex = RegExp(r'[\d]*');
       final match = regex.matchAsPrefix(value);
       if (match?.end == value.length) {
-        return Ok(true);
+        return const Ok(null);
       }
     }
     return Err(

@@ -10,15 +10,14 @@ class AuthDialog extends StatefulWidget {
   final Duration? _flushBarDuration;
   ///
   const AuthDialog({
-    Key? key,
+    super.key,
     AppUserSingle? currentUser,
     required Authenticate auth,
     Duration? flushBarDuration,
   }) : 
     _currentUser = currentUser,
     _auth = auth,
-    _flushBarDuration = flushBarDuration,
-    super(key: key);
+    _flushBarDuration = flushBarDuration;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -34,7 +33,7 @@ class _AuthDialogState extends State<AuthDialog> {
   static const _log = Log('_AuthDialogState');
   final AppUserSingle? _currentUser;
   final Duration? _flushBarDuration;
-  late Authenticate _auth;
+  late final Authenticate _auth;
   late UserLogin _userLogin;
   late UserPassword _userPass;
   _AuthDialogState({

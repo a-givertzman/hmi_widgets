@@ -14,7 +14,7 @@ class TextIndicatorWidget extends StatelessWidget {
   final bool _wrapWithCard;
   ///
   const TextIndicatorWidget({
-    Key? key,
+    super.key,
     required Widget indicator,
     required Widget caption,
     required Alignment alignment,
@@ -27,8 +27,7 @@ class TextIndicatorWidget extends StatelessWidget {
     _caption = caption,
     _alignment = alignment,
     _width = width,
-    _height = height,
-    super(key: key);
+    _height = height;
   //
   @override
   Widget build(BuildContext context) {
@@ -43,7 +42,7 @@ class TextIndicatorWidget extends StatelessWidget {
         ),
         child: Padding(
           padding: EdgeInsets.all(
-            const Setting('padding').toDouble
+            const Setting('padding').toDouble,
           ),
           child: _buildWidget(
             context,

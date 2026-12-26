@@ -12,7 +12,7 @@ class BoolColorIndicator extends StatefulWidget {
   final IconData? _iconData;
   ///
   const BoolColorIndicator({
-      Key? key,
+      super.key,
       Stream<DsDataPoint<bool>>? stream,
       Color? trueColor,
       Color? falseColor,
@@ -21,8 +21,7 @@ class BoolColorIndicator extends StatefulWidget {
     _stream = stream,
     _trueColor = trueColor,
     _falseColor = falseColor,
-    _iconData = iconData,
-    super(key: key);
+    _iconData = iconData;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -42,7 +41,7 @@ class _BoolColorIndicatorState extends State<BoolColorIndicator> {
   final Color? _falseColor;
   final IconData? _iconData;
   late Color _invalidValueColor;
-  late AsyncSnapshot<DsDataPoint<bool>> _snapshot = const AsyncSnapshot<DsDataPoint<bool>>.nothing();
+  late var _snapshot = const AsyncSnapshot<DsDataPoint<bool>>.nothing();
   ///
   _BoolColorIndicatorState({
       required Stream<DsDataPoint<bool>>? stream,

@@ -28,7 +28,7 @@ class PaintBool implements PaintItem {
     required PathOperation operation,
     Paint? paint,
   }) :
-    assert(items.isNotEmpty),
+    assert(items.isNotEmpty, 'Items should not be empty'),
     _items = items,
     _paint = paint,
     _operation = operation;

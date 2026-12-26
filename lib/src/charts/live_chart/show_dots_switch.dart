@@ -18,7 +18,7 @@ class ShowDotsSwitch extends StatelessWidget {
     return Container(
       decoration: ShapeDecoration(
         color: Theme.of(context).colorScheme.primary,
-        shape: CircleBorder(),
+        shape: const CircleBorder(),
       ),
       child: IconButton(
         tooltip: _isOn ? 'Draw lines'.loc : 'Draw dots'.loc,

@@ -42,7 +42,7 @@ class PaintClosed implements PaintItem {
     PaintJoined(
       items
         .map((item) => (item, Offset.zero))
-        .toList()
+        .toList(),
     ),
   );
   //

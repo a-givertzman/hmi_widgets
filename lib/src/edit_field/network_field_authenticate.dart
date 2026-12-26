@@ -9,7 +9,7 @@ import 'package:hmi_widgets/src/dialogs/auth_dialog.dart';
     AppUserStacked users,
     Authenticate auth,
   ) {
-    const _log = Log('networkFieldAuthenticate');
+    const log = Log('networkFieldAuthenticate');
     final flushBarDuration = Duration(
       milliseconds: const Setting('flushBarDurationMedium').toInt,
     );
@@ -21,10 +21,10 @@ import 'package:hmi_widgets/src/dialogs/auth_dialog.dart';
           auth: auth,
           flushBarDuration: flushBarDuration,
         ),
-        settings: const RouteSettings(name: "/authDialog"),
+        settings: const RouteSettings(name: '/authDialog'),
       ),
     ).then((authResult) {
-      _log.debug( 'authResult: $authResult');
+      log.debug( 'authResult: $authResult');
       final result = authResult;
       if (result != null) {
         if (result.authenticated) {

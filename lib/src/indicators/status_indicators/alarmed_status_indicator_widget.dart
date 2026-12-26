@@ -14,7 +14,7 @@ class AlarmedStatusIndicatorWidget extends StatelessWidget {
   final Alignment _alignment;
   ///
   const AlarmedStatusIndicatorWidget({
-    Key? key,
+    super.key,
     required Widget stateIndicator,
     required Widget alarmIndicator,
     required Widget caption,
@@ -23,8 +23,7 @@ class AlarmedStatusIndicatorWidget extends StatelessWidget {
     _stateIndicator = stateIndicator,
     _alarmIndicator = alarmIndicator,
     _caption = caption,
-    _alignment = alignment,
-    super(key: key);
+    _alignment = alignment;
   //
   @override
   Widget build(BuildContext context) {
@@ -32,7 +31,7 @@ class AlarmedStatusIndicatorWidget extends StatelessWidget {
       margin: EdgeInsets.zero,
       child: Padding(
         padding: EdgeInsets.all(
-          const Setting('padding').toDouble
+          const Setting('padding').toDouble,
         ),
         child: _buildIndicatorWidget(
           stateIndicator: _stateIndicator, 

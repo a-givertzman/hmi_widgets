@@ -14,15 +14,14 @@ class SpsIconIndicator extends StatefulWidget {
   final Icon? _falseIcon;
   ///
   const SpsIconIndicator({
-      Key? key,
+      super.key,
       Stream<DsDataPoint<bool>>? stream,
       Icon? trueIcon,
       Icon? falseIcon,
   }) : 
     _stream = stream,
     _trueIcon = trueIcon,
-    _falseIcon = falseIcon,
-    super(key: key);
+    _falseIcon = falseIcon;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -100,7 +99,7 @@ class _SpsIconIndicatorState extends State<SpsIconIndicator> {
   ///
   /// расчитывает текущий цвет в зависимости от point.status и point.value
   Color _buildColor(DsDataPoint<bool> point, Color color) {
-    Color clr = color;
+    var clr = color;
     if (point.status == DsStatus.ok) {
       clr = point.value
         ? _stateColors.on

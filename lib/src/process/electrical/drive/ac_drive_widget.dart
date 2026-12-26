@@ -14,7 +14,7 @@ class AcDriveWidget extends StatelessWidget {
   final Widget? _acMotorFailureIcon;
   ///
   const AcDriveWidget({
-    Key? key,
+    super.key,
     Widget? acMotorIcon,
     Widget? acMotorFailureIcon,
     Stream<DsDataPoint<int>>? stream,
@@ -25,19 +25,18 @@ class AcDriveWidget extends StatelessWidget {
     _caption = caption,
     _disabled = disabled,
     _acMotorIcon = acMotorIcon,
-    _acMotorFailureIcon = acMotorFailureIcon,
-    super(key: key);
+    _acMotorFailureIcon = acMotorFailureIcon;
   //
   @override
   Widget build(BuildContext context) {
-    final iconsRootDir = 'assets/icons';
-    final acMotorIcon = _acMotorIcon ?? Image(
+    const iconsRootDir = 'assets/icons';
+    final acMotorIcon = _acMotorIcon ?? const Image(
       image: AssetImage(
         '$iconsRootDir/ac_motor.png',
         package: 'hmi_widgets',
       ),
     );
-    final acMotorFailureIcon = _acMotorFailureIcon ?? Image(
+    final acMotorFailureIcon = _acMotorFailureIcon ?? const Image(
       image: AssetImage(
         '$iconsRootDir/ac_motor_failure.png',
         package: 'hmi_widgets',

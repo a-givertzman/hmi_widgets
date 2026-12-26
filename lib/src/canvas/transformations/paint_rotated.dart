@@ -62,7 +62,7 @@ class PaintRotated implements PaintItem {
     PaintJoined(
       items
         .map((item) => (item, Offset.zero))
-        .toList()
+        .toList(),
     ),
     rotationRadians: rotationRadians,
   );

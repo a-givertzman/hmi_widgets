@@ -10,7 +10,7 @@ part '_circular/_sector_indicator_widget.dart';
 part '_circular/_sized_indicator_widget.dart';
 part '_circular/_circular_indicator_stream_builder.dart';
 ///
-/// Круговой индикатор значения из потока [stream] <DsDataPoint<double>.
+/// Круговой индикатор значения из потока [stream] &lt;DsDataPoint&lt;double&gt;.
 /// Значение в потоке может изменяться в диапазоне [min]...[max].
 /// - Сигнализация выхода за нижнюю границу допустимого уровня, 
 /// если [low] не null и при значении в [stream] меньше [low]
@@ -51,7 +51,7 @@ class CircularValueIndicator extends StatelessWidget {
   /// [low] - аварино низкое значение
   /// [high] - аварино высокое значение
   CircularValueIndicator({
-    Key? key,
+    super.key,
     double min = 0,
     double max = 100,
     double valueBasis = 270/360,
@@ -107,29 +107,28 @@ class CircularValueIndicator extends StatelessWidget {
     _critical2Color = critical2Color,
     assert(
       lowEnd == null || (low != null && lowEnd < low),
-      "lowEnd must be less than low",
+      'lowEnd must be less than low',
     ),
     assert(
       lowCriticalEnd == null || (lowCritical != null && lowCriticalEnd < lowCritical),
-      "lowCriticalEnd must be less than lowCritical",
+      'lowCriticalEnd must be less than lowCritical',
     ),
     assert(
       lowCritical2End == null || (lowCritical2 != null && lowCritical2End < lowCritical2),
-      "lowCritical2End must be less than lowCritical2",
+      'lowCritical2End must be less than lowCritical2',
     ),
     assert(
       highEnd == null || (high != null && highEnd > high),
-      "highEnd must be greater than high",
+      'highEnd must be greater than high',
     ),
     assert(
       highCriticalEnd == null || (highCritical != null && highCriticalEnd > highCritical),
-      "highCriticalEnd must be greater than highCritical",
+      'highCriticalEnd must be greater than highCritical',
     ),
     assert(
       highCritical2End == null || (highCritical2 != null && highCritical2End > highCritical2),
-      "highCritical2End must be greater than highCritical2",
-    ),
-    super(key: key);
+      'highCritical2End must be greater than highCritical2',
+    );
   //
   @override
   Widget build(BuildContext context) {

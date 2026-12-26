@@ -4,7 +4,7 @@ import 'package:hmi_widgets/src/core/colors/state_colors.dart';
 import 'package:hmi_widgets/src/core/ds_data_stream_extract/ds_data_point_extracted.dart';
 import 'package:hmi_widgets/src/core/ds_data_stream_extract/ds_data_stream_extract.dart';
 import 'package:hmi_widgets/src/theme/app_theme_colors_extension.dart';
-import 'invalid_status_indicator.dart';
+import 'package:hmi_widgets/src/indicators/status_indicators/invalid_status_indicator.dart';
 ///
 /// Double Point status indicator.
 /// Simple icon, indicates state of streamed int:
@@ -23,7 +23,7 @@ class DpsIconIndicator extends StatefulWidget {
   final bool _showInvalidStatusIndicator;
   ///
   const DpsIconIndicator({
-      Key? key,
+      super.key,
       Stream<DsDataPoint<int>>? stream,
       Widget? posUndefinedIcon,
       Widget? posOffIcon,
@@ -36,8 +36,7 @@ class DpsIconIndicator extends StatefulWidget {
     _posOffIcon = posOffIcon,
     _posOnIcon = posOnIcon,
     _posTransientIcon = posTransientIcon,
-    _showInvalidStatusIndicator = showInvalidStatusIndicator,
-    super(key: key);
+    _showInvalidStatusIndicator = showInvalidStatusIndicator;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -61,7 +60,7 @@ class _DpsIconIndicatorState extends State<DpsIconIndicator> {
   final Widget? _posOnIcon;
   final Widget? _posTransientIcon;
   final bool _showInvalidStatusIndicator;
-  bool _streamIsCreated = false;
+  var _streamIsCreated = false;
   ///
   _DpsIconIndicatorState({
       required Stream<DsDataPoint<int>>? stream,
@@ -86,7 +85,7 @@ class _DpsIconIndicatorState extends State<DpsIconIndicator> {
       _streamIsCreated = true;
       _extractDsDataStream = DsDataStreamExtract(
         stream: _inputStream, 
-        stateColors: stateColors
+        stateColors: stateColors,
       );
     }
     if (_showInvalidStatusIndicator) {
@@ -119,7 +118,7 @@ class _DpsIconIndicatorState extends State<DpsIconIndicator> {
             _posOffIcon,
             _posOnIcon,
             _posTransientIcon,
-            stateColors
+            stateColors,
           );
         },
       );

@@ -35,7 +35,7 @@ class NetworkEditField<T> extends StatefulWidget {
   /// - [allowedGroups] - list of user group names allowed to edit this field
   /// - [responseTimeout] - timeout in seconds to wait server response
   const NetworkEditField({
-    Key? key,
+    super.key,
     List<String> allowedGroups = const [],
     AppUserStacked? users,
     DsClient? dsClient,
@@ -62,8 +62,7 @@ class NetworkEditField<T> extends StatefulWidget {
     _width = width,
     _showApplyButton = showApplyButton,
     _responseTimeout = responseTimeout,
-    _onUnauthorizedEdit = onUnauthorizedEdit,
-    super(key: key);
+    _onUnauthorizedEdit = onUnauthorizedEdit;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -91,9 +90,9 @@ class _NetworkEditFieldState<T> extends State<NetworkEditField<T>> {
   OperationState _savingState = OperationState.undefined;
   OperationState _authState = OperationState.undefined;
   EditingState _editingState = EditingState.notChanged;
-  final TextEditingController _editingController = TextEditingController();
+  final _editingController = TextEditingController();
   final List<String> _allowedGroups;
-  late AppUserStacked? _users;
+  late final AppUserStacked? _users;
   final DsClient? _dsClient;
   final DsPointName? _writeTagName;
   final String? _responseTagName;
@@ -105,7 +104,7 @@ class _NetworkEditFieldState<T> extends State<NetworkEditField<T>> {
   final bool _showApplyButton;
   final Duration _responseTimeout;
   final void Function(BuildContext) _onUnauthorizedEdit;
-  String _initValue = '';
+  var _initValue = '';
   ///
   _NetworkEditFieldState({
     required List<String> allowedGroups,
@@ -142,18 +141,11 @@ class _NetworkEditFieldState<T> extends State<NetworkEditField<T>> {
   void initState() {
     super.initState();
     final dsClient = _dsClient;
-    final writeTagName = _writeTagName;
-    final responseTagName = _responseTagName != null
-        ? _responseTagName
-        : writeTagName != null
-            ? writeTagName.name
-            : writeTagName != null
-                ? writeTagName.name
-                : null;
+    final responseTagName = _responseTagName ?? _writeTagName?.name;
     if (responseTagName != null) {
       dsClient?.stream<T>(responseTagName).listen((event) {
-        _log.debug('[$runtimeType.initState] event: $event');
-        _log.debug('[$runtimeType.initState] event.value: ${event.value}');
+        _log..debug('[$runtimeType.initState] event: $event')
+        ..debug('[$runtimeType.initState] event.value: ${event.value}');
         _initValue = (event.value as num).toStringAsFixed(_fractionDigits);
         _log.debug('[$runtimeType.initState] _initValue: $_initValue');
         _setEditingControllerValue(_initValue);
@@ -167,7 +159,7 @@ class _NetworkEditFieldState<T> extends State<NetworkEditField<T>> {
     }
   }
   ///
-  _setEditingControllerValue(String value) {
+  void _setEditingControllerValue(String value) {
     _editingController.value = TextEditingValue(
       text: value,
       selection: TextSelection.fromPosition(
@@ -229,16 +221,18 @@ class _NetworkEditFieldState<T> extends State<NetworkEditField<T>> {
                     if (_editingState == EditingState.notChanged) {
                       _editingState = EditingState.changed;
                     }
-                    if (mounted) setState(() {;});
+                    if (mounted) setState(() {});
                   } else {
                     _setEditingControllerValue(_initValue);
                   }
                 });
               } else {
                 if (_editingState == EditingState.changed) {
-                  if (mounted) setState(() {
-                    _editingState = EditingState.notChanged;
-                  });
+                  if (mounted) {
+                    setState(() {
+                      _editingState = EditingState.notChanged;
+                    });
+                  }
                 }
               }
             }
@@ -268,8 +262,8 @@ class _NetworkEditFieldState<T> extends State<NetworkEditField<T>> {
     _log.debug('[._onEditingComplete]');
     switch(_parseValue(_editingController.text, fractionDigits: _fractionDigits)) {
       case Ok(:final value):
-        if ('${value}' != _initValue) {
-          _log.debug('[.build._onEditingComplete] new numValue: ${value}\t_initValue: $_initValue');
+        if ('$value' != _initValue) {
+          _log.debug('[.build._onEditingComplete] new numValue: $value\t_initValue: $_initValue');
           _sendValue(_dsClient, _writeTagName, _responseTagName, value);
         }
         break;
@@ -363,7 +357,7 @@ class _NetworkEditFieldState<T> extends State<NetworkEditField<T>> {
     if (_savingState == OperationState.success) {
       return Icon(Icons.check, color: Theme.of(context).primaryColor);
     }
-    return Icon(null);
+    return const Icon(null);
   }
   ///
   Widget _buildProgressIndicator() {

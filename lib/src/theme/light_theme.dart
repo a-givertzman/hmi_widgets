@@ -46,7 +46,7 @@ final lightTheme = ThemeData(
         alarm: Color(0xFFFF0011),
         alarmLowLevel: Color(0xFFFF0011),
         alarmHighLevel: Color(0xFFFF0011),
-        obsolete: Color(0xFFCFEF001),
+        obsolete: Color(0xFFFEF001),
         invalid: Color(0xFF574165),
         timeInvalid: Color(0xFF574165),
         on: Color(0xFF009174),

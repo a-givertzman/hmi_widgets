@@ -84,7 +84,7 @@ class PaintTransformed implements PaintItem {
   Path path(Size size) {
     return _transformations.fold<PaintItem>(
       _child,
-      (item, transformation) => transformation.transform(item, size)
+      (item, transformation) => transformation.transform(item, size),
     ).path(size);
   }
   //

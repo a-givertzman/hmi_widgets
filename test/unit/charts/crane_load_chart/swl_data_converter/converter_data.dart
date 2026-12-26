@@ -16,7 +16,7 @@ const height = 500.0;
 const width = 500.0;
 const converterData = [
   {
-    'input_point': Offset(0, 0),
+    'input_point': Offset.zero,
     'output_point': Offset(0, 500),
     'swl': [0.0, 20000.0],
     'color': [first, forth],

@@ -18,7 +18,7 @@ class PauseSwitch extends StatelessWidget {
     return Container(
       decoration: ShapeDecoration(
         color: Theme.of(context).colorScheme.primary,
-        shape: CircleBorder(),
+        shape: const CircleBorder(),
       ),
       child: IconButton(
         tooltip: _isOn ? 'Continue'.loc : 'Pause'.loc,

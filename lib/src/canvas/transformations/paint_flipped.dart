@@ -83,7 +83,7 @@ class PaintFlipped implements PaintItem {
     PaintJoined(
       items
         .map((item) => (item, Offset.zero))
-        .toList()
+        .toList(),
     ),
     direction: direction,
   );
@@ -100,8 +100,8 @@ class PaintFlipped implements PaintItem {
       transformations: [
         TransformationRelative.scale(
           scaling: scale,
-          refPoint: ReferencePoint.center(),
-        )
+          refPoint: const ReferencePoint.center(),
+        ),
       ],
     ).path(size);
   }  

@@ -30,6 +30,7 @@ dependencies:
       ref: 58d713cc74bc0a84339ab3e6113c4c959a290c8c
   material_ui: ^1.14.0
   cupertino_ui: ^1.1.8
+  vector_math: ^2.4.4
 
 dev_dependencies:
   flutter_test:

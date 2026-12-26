@@ -51,7 +51,7 @@ class ButtonsPage extends StatelessWidget {
                     width: 250,
                     height: 56,
                   ),
-                )
+                ),
               ],
             ),
           ],

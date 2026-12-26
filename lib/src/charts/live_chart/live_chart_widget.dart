@@ -5,12 +5,12 @@ import 'package:flutter/scheduler.dart';
 import 'package:hmi_core/hmi_core.dart';
 import 'package:hmi_core/hmi_core_app_settings.dart';
 import 'package:hmi_widgets/src/charts/live_chart/chart_action_button.dart';
-import 'live_chart.dart';
-import 'live_axis.dart';
-import 'live_chart_legend.dart';
-import 'pause_switch.dart';
-import 'show_dots_switch.dart';
-import 'show_legend_switch.dart';
+import 'package:hmi_widgets/src/charts/live_chart/live_chart.dart';
+import 'package:hmi_widgets/src/charts/live_chart/live_axis.dart';
+import 'package:hmi_widgets/src/charts/live_chart/live_chart_legend.dart';
+import 'package:hmi_widgets/src/charts/live_chart/pause_switch.dart';
+import 'package:hmi_widgets/src/charts/live_chart/show_dots_switch.dart';
+import 'package:hmi_widgets/src/charts/live_chart/show_legend_switch.dart';
 
 /// Displays [LiveChart] with [LiveChartLegend] and [ShowDotsSwitch].
 class LiveChartWidget extends StatefulWidget {
@@ -44,7 +44,7 @@ class LiveChartWidget extends StatefulWidget {
     bool enablePlayOnDoubleTap = false,
     bool enableDotsOnLongPress = false,
     double legendWidth = 200,
-    Duration autoScrollDelay = const Duration(seconds: 0),
+    Duration autoScrollDelay = Duration.zero,
   }) : 
     _axes = axes,
     _minY = minY,
@@ -96,7 +96,7 @@ class _LiveChartWidgetState extends State<LiveChartWidget> with SingleTickerProv
   late final StreamSubscription<DsDataPoint<double>> _subscription;
   late final Ticker _ticker;
   late final Timer _autoScrollDelayTimer;
-  bool _isAutoScrollStarted = false;
+  var _isAutoScrollStarted = false;
   bool _showLegend;
   ///
   _LiveChartWidgetState({
@@ -172,7 +172,7 @@ class _LiveChartWidgetState extends State<LiveChartWidget> with SingleTickerProv
   double _getMinX(DateTime now) => now.subtract(const Duration(seconds: 30))
     .millisecondsSinceEpoch.toDouble();
   ///
-  double _getMaxX(DateTime now) => now.add(const Duration(seconds: 0))
+  double _getMaxX(DateTime now) => now.add(Duration.zero)
     .millisecondsSinceEpoch.toDouble();
     ///
   void _pauseChart() {
@@ -284,7 +284,7 @@ class _LiveChartWidgetState extends State<LiveChartWidget> with SingleTickerProv
                       padding: EdgeInsets.all(padding),
                       child: ChartActionButton(
                         tooltip: 'Zoom out'.loc,
-                        icon: Icon(Icons.remove),
+                        icon: const Icon(Icons.remove),
                         onPressed: _maxX! - _minX! < _maxXDelta 
                           ? () {
                             final isChartWasActive = _ticker.isActive;
@@ -307,7 +307,7 @@ class _LiveChartWidgetState extends State<LiveChartWidget> with SingleTickerProv
                       padding: EdgeInsets.all(padding),
                       child: ChartActionButton(
                         tooltip: 'Zoom in'.loc,
-                        icon: Icon(Icons.add),
+                        icon: const Icon(Icons.add),
                         onPressed: _maxX! - _minX! > _minXDelta 
                           ? () {
                             final isChartWasActive = _ticker.isActive;

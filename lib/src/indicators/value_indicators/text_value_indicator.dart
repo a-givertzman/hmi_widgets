@@ -24,7 +24,7 @@ class TextValueIndicator extends StatefulWidget {
 
   ///
   const TextValueIndicator({
-    Key? key,
+    super.key,
     Stream<DsDataPoint<num>>? stream,
     int fractionDigits = 0,
     String valueUnit = '',
@@ -55,8 +55,7 @@ class TextValueIndicator extends StatefulWidget {
     _highColor = highColor,
     _lowColor = lowColor,
     _criticalColor = criticalColor,
-    _critical2Color = critical2Color,
-    super(key: key);
+    _critical2Color = critical2Color;
   //
   @override
   // ignore: no_logic_in_create_state

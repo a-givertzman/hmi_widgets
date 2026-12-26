@@ -60,7 +60,7 @@ class PaintTranslated implements PaintItem {
     PaintJoined(
       items
         .map((item) => (item, Offset.zero))
-        .toList()
+        .toList(),
     ),
     translation: translation,
   );
@@ -68,7 +68,7 @@ class PaintTranslated implements PaintItem {
   @override
   Path path(Size size) {
     final transformationMatrix =  Matrix4.identity()
-      ..translate(_translation.dx, _translation.dy);
+      ..translateByVector2(Vector2(_translation.dx, _translation.dy));
     return _item.path(size).transform(transformationMatrix.storage);
   }  
   //

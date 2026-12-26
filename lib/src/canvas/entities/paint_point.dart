@@ -22,7 +22,7 @@ class PaintPoint implements PaintItem {
   const PaintPoint({
     required Color color,
     required double width,
-    Offset coord = const Offset(0.0, 0.0),
+    Offset coord = Offset.zero,
   }) : 
     _width = width,
     _color = color,

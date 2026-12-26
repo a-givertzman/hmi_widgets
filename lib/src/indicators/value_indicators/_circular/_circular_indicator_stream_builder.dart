@@ -27,7 +27,7 @@ class _CircularIndicatorStreamBuilder extends StatelessWidget {
   final Color? _criticalColor;
   final Color? _critical2Color;
   //
-  _CircularIndicatorStreamBuilder({
+  const _CircularIndicatorStreamBuilder({
     required double? low,
     required double lowEnd,
     required double? high,
@@ -85,7 +85,7 @@ class _CircularIndicatorStreamBuilder extends StatelessWidget {
       builder: (context, snapshot) {
         double value = 0;
         double clampedValue = 0;
-        String valueText = '';
+        var valueText = '';
         final theme = Theme.of(context);
         Color color = theme.colorScheme.tertiaryFixedDim;
         final lowColor = _lowColor ?? theme.alarmColors.class4;
