@@ -196,21 +196,27 @@ class _AuthDialogState extends State<AuthDialog> {
           .then((authResult) {
             if (authResult.authenticated) {
               final flushBarDurationOnSucces = flushBarDuration * 0.2;
-              BottomMessage.confirmation(
-                displayDuration: flushBarDurationOnSucces,
-                title: 'Authentication'.loc,
-                message: authResult.message,
-              ).show(context);
+              if(context.mounted) {
+                BottomMessage.confirmation(
+                  displayDuration: flushBarDurationOnSucces,
+                  title: 'Authentication'.loc,
+                  message: authResult.message,
+                ).show(context);
+              }
               Future.delayed(flushBarDurationOnSucces)
                 .then((_) {
-                  Navigator.of(context).pop<AuthResult>(authResult);
+                  if(context.mounted) {
+                    Navigator.of(context).pop<AuthResult>(authResult);
+                  }
                 });
             } else {
-              BottomMessage.error(
-                displayDuration: flushBarDuration,
-                title: 'Authentication'.loc,
-                message: authResult.message,
-              ).show(context);
+              if(context.mounted) {
+                BottomMessage.error(
+                  displayDuration: flushBarDuration,
+                  title: 'Authentication'.loc,
+                  message: authResult.message,
+                ).show(context);
+              }
             }
           });
       } else {
