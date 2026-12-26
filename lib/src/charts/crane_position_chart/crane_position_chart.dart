@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core.dart';
 import 'package:hmi_widgets/src/theme/app_theme_colors_extension.dart';
-import 'crane_position_painter.dart';
+import 'package:hmi_widgets/src/charts/crane_position_chart/crane_position_painter.dart';
 ///
 class CranePositionChart extends StatefulWidget {
   final Stream<DsDataPoint<double>> _xStream;
@@ -55,10 +55,10 @@ class CranePositionChart extends StatefulWidget {
 
 ///
 class _CranePositionChartState extends State<CranePositionChart> {
-  final DrawingController _drawingController = DrawingController();
+  final _drawingController = DrawingController();
   Offset _drawingPoint = Offset.zero;
   Offset _actualPoint = Offset.zero;
-  bool _swlProtection = false;
+  var _swlProtection = false;
   //
   @override
   void initState() {
@@ -115,10 +115,10 @@ class _CranePositionChartState extends State<CranePositionChart> {
 class DrawingController extends ChangeNotifier {
   Offset _drawingPoint = Offset.zero;
   Offset _actualPoint = Offset.zero;
-  bool _swlProtection = false;
-  bool _isSwlProtectionValid = true;
-  bool _isXValid = true;
-  bool _isYValid = true;
+  var _swlProtection = false;
+  var isSwlProtectionValid = true;
+  var isXValid = true;
+  var isYValid = true;
   ///
   void add(Offset drawingPoint, Offset actualPoint, bool swlProtection) {
     _drawingPoint = drawingPoint;
@@ -126,25 +126,10 @@ class DrawingController extends ChangeNotifier {
     _swlProtection = swlProtection;
     notifyListeners();
   }
-  set isSwlProtectionValid(bool value) {
-    _isSwlProtectionValid = value;
-  }
-  set isXValid(bool value) {
-    _isXValid = value;
-  }
-  void set isYValid(bool value) {
-    _isYValid = value;
-  }
   ///
   Offset get drawingPoint => _drawingPoint;
   ///
   Offset get actualPoint => _actualPoint;
   ///
   bool get swlProtection => _swlProtection;
-  ///
-  bool get isSwlProtectionValid => _isSwlProtectionValid;
-  ///
-  bool get isXValid => _isXValid;
-  ///
-  bool get isYValid => _isYValid;
 }

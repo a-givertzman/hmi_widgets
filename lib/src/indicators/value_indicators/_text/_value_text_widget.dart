@@ -33,7 +33,7 @@ class _ValueTextWidget extends StatelessWidget {
         Text(
           _value.toStringAsFixed(_fractionDigits),
           style: valueTextStyle.apply(color: _color),
-          textScaler: TextScaler.linear(1.3),
+          textScaler: const TextScaler.linear(1.3),
         ),
         if(_valueUnit.isNotEmpty)
           ...[
@@ -41,7 +41,7 @@ class _ValueTextWidget extends StatelessWidget {
             Text(
               _valueUnit,
               style: unitTextStyle.apply(color: _color),
-              textScaler: TextScaler.linear(1.3),
+              textScaler: const TextScaler.linear(1.3),
             ),
           ],
       ],

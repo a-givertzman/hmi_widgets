@@ -17,13 +17,13 @@ jobs:
     #   repository-projects: read|write
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Setup Flutter SDK
-        uses: flutter-actions/setup-flutter@v2
+        uses: flutter-actions/setup-flutter@v4
         with:
           channel: 'stable'
-          version: 3.27.3
+          version: 3.50.4
         
       - name: Clearing project
         run: flutter clean

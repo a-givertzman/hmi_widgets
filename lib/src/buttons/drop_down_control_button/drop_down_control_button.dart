@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core_entities.dart';
 import 'package:hmi_core/hmi_core_log.dart';
 import 'package:hmi_core/hmi_core_stream.dart';
@@ -27,7 +27,7 @@ class DropDownControlButton extends StatefulWidget {
   final String? _label;
   ///
   const DropDownControlButton({
-    Key? key,
+    super.key,
     BufferedStream<bool>? disabledStream,
     Map<int, Stream<bool>>? itemsDisabledStreams,
     double? width,
@@ -50,8 +50,7 @@ class DropDownControlButton extends StatefulWidget {
     _items = items,
     _tooltip = tooltip,
     _label = label,
-    _loadingUntil = loadingUntil,
-    super(key: key);
+    _loadingUntil = loadingUntil;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -101,7 +100,7 @@ class _DropDownControlButtonState extends State<DropDownControlButton> with Tick
   final List<StreamSubscription> _itemDisabledSuscriptions = [];
   final Map<int, bool> _itemsDisabled = {};
   late AnimationController _animationController;
-  final StreamController<Null> _streamController = StreamController<Null>();
+  final _streamController = StreamController<Null>();
   final LoadingUntil _loadingUntil;
   ///
   _DropDownControlButtonState({
@@ -171,19 +170,19 @@ class _DropDownControlButtonState extends State<DropDownControlButton> with Tick
     return StreamBuilder<Null>(
       stream: _streamController.stream,
       builder: (context, snapshots) {
-        int? _lastSelectedValue = _responseStream?.value?.value ?? _responseStream?.initialValue?.value;
-        bool _isDisabled = _isDisabledStream?.value ?? _isDisabledStream?.initialValue ?? false;
-        _log.debug('[.build] _lastSelectedValue: $_lastSelectedValue');
-        _log.debug('[.build] isDisabled: $_isDisabled');
+        final int? lastSelectedValue = _responseStream?.value?.value ?? _responseStream?.initialValue?.value;
+        final bool isDisabled = _isDisabledStream?.value ?? _isDisabledStream?.initialValue ?? false;
+        _log..debug('[.build] _lastSelectedValue: $lastSelectedValue')
+        ..debug('[.build] isDisabled: $isDisabled');
         return PopupMenuButtonCustom<int>(
           offset: Offset(width != null ? width * 0.7 : 100, height ?? 0),
-          enabled: !_isDisabled,
+          enabled: !isDisabled,
           tooltip: _tooltip,
           customButtonBuilder: (onTap) {
             return Stack(
               children: [
                 ColorFiltered(
-                  colorFilter: ColorFilters.disabled(context, _isDisabled),
+                  colorFilter: ColorFilters.disabled(context, isDisabled),
                   child: SizedBox(
                     width: _width,
                     height: _height,
@@ -192,7 +191,7 @@ class _DropDownControlButtonState extends State<DropDownControlButton> with Tick
                       child: AnimatedBuilder(
                         animation: _animationController,
                         builder: (context, child) {
-                          return _buildButtonIcon(_lastSelectedValue, textColor, _animationController.value);
+                          return _buildButtonIcon(lastSelectedValue, textColor, _animationController.value);
                         },
                       ),
                     ),
@@ -219,7 +218,7 @@ class _DropDownControlButtonState extends State<DropDownControlButton> with Tick
                   value: index,
                   enabled: !_itemIsDisabled(index),
                   onTap: () {
-                    // TODO onTap action to be implemented
+                    // TODO(a-givertzman): onTap action to be implemented
                   },
                   child: Text(
                     item,
@@ -240,7 +239,7 @@ class _DropDownControlButtonState extends State<DropDownControlButton> with Tick
             _log.debug('[.build] onSelected: value: $value');
             if (_items.containsKey(value)) {
               final sendValue = value;
-              if (sendValue != _lastSelectedValue) {
+              if (sendValue != lastSelectedValue) {
                 _sendValue(_dsClient, _writeTagName, _responseTagName, sendValue);
               }
             }
@@ -309,7 +308,7 @@ class _DropDownControlButtonState extends State<DropDownControlButton> with Tick
   //
   @override
   void dispose() {
-    for (var suscription in _itemDisabledSuscriptions) {
+    for (final suscription in _itemDisabledSuscriptions) {
       suscription.cancel();
     }
     super.dispose();

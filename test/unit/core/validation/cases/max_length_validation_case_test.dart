@@ -24,14 +24,14 @@ void main() {
         },
       ];
       for(final item in validData) {
-        final length = item['length'] as int;
-        final string = item['string'] as String;
+        final length = item['length']! as int;
+        final string = item['string']! as String;
         final validationCase = MaxLengthValidationCase(length);
         expect(validationCase.isSatisfiedBy(string) is Ok, true);
       }
     });
     test('is not satisfied by null', () {
-      for(int length = 0; length < 100; length++) {
+      for(var length = 0; length < 100; length++) {
         expect(MaxLengthValidationCase(length).isSatisfiedBy(null) is Err, true);
       }
     });
@@ -59,14 +59,14 @@ void main() {
         },
       ];
       for(final item in invalidData) {
-        final length = item['length'] as int;
-        final string = item['string'] as String;
+        final length = item['length']! as int;
+        final string = item['string']! as String;
         final validationCase = MaxLengthValidationCase(length);
         expect(validationCase.isSatisfiedBy(string) is Err, true);
       }
     });
     test('constructor asserts on negative values', () {
-      for(int length = -100; length < 0; length++) {
+      for(var length = -100; length < 0; length++) {
         expect(
           () => MaxLengthValidationCase(length),
           throwsAssertionError,  

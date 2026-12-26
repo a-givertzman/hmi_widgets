@@ -1,6 +1,6 @@
 import 'package:hmi_core/hmi_core_failure.dart';
 import 'package:hmi_core/hmi_core_result.dart';
-import 'validation_case.dart';
+import 'package:hmi_widgets/src/core/validation/cases/validation_case.dart';
 /// 
 /// Limit maximum length of valid text.
 class MaxLengthValidationCase implements ValidationCase {
@@ -9,7 +9,7 @@ class MaxLengthValidationCase implements ValidationCase {
   /// Limit maximum length of valid text using [maxLength] value.
   /// 
   /// Usage:
-  /// ```
+  /// ```dart
   /// Validator(
   ///   cases: [
   ///     MaxLengthValidationCase(10),
@@ -17,13 +17,13 @@ class MaxLengthValidationCase implements ValidationCase {
   /// );
   /// ```
   const MaxLengthValidationCase(int maxLength) : 
-    assert(maxLength >= 0), 
+    assert(maxLength >= 0, 'MaxLength must be greater than or equal to 0'), 
     _maxLength = maxLength;
   //
   @override
   ResultF<void> isSatisfiedBy(String? value) {
     if (value != null && value.length <= _maxLength) {
-      return Ok(true);
+      return const Ok(null);
     }
     return Err(
       Failure(

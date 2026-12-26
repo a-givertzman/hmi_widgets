@@ -1,8 +1,8 @@
 import 'dart:math';
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core_log.dart';
-import 'crane_position_chart.dart';
+import 'package:hmi_widgets/src/charts/crane_position_chart/crane_position_chart.dart';
 ///
 class CranePositionPainter extends CustomPainter {
   static const _log = Log('CranePositionPainter');
@@ -141,10 +141,10 @@ class CranePositionPainter extends CustomPainter {
     };
     textPainter.layout();
     if(rotated) {
-      canvas.save();
-      canvas.translate(location.dx, location.dy);
-      canvas.rotate(-pi/2);
-      canvas.translate(-location.dx, -location.dy);
+      canvas..save()
+      ..translate(location.dx, location.dy)
+      ..rotate(-pi/2)
+      ..translate(-location.dx, -location.dy);
       textPainter.paint(canvas, location - Offset(labelsOffset, verticalOffset));
       canvas.restore();
     } else {

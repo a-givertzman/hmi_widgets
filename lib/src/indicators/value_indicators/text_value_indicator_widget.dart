@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core.dart';
 import 'package:hmi_core/hmi_core_app_settings.dart';
 import 'package:hmi_widgets/src/core/conditional_parent_widget.dart';
@@ -14,7 +14,7 @@ class TextIndicatorWidget extends StatelessWidget {
   final bool _wrapWithCard;
   ///
   const TextIndicatorWidget({
-    Key? key,
+    super.key,
     required Widget indicator,
     required Widget caption,
     required Alignment alignment,
@@ -27,8 +27,7 @@ class TextIndicatorWidget extends StatelessWidget {
     _caption = caption,
     _alignment = alignment,
     _width = width,
-    _height = height,
-    super(key: key);
+    _height = height;
   //
   @override
   Widget build(BuildContext context) {
@@ -43,7 +42,7 @@ class TextIndicatorWidget extends StatelessWidget {
         ),
         child: Padding(
           padding: EdgeInsets.all(
-            const Setting('padding').toDouble
+            const Setting('padding').toDouble,
           ),
           child: _buildWidget(
             context,

@@ -1,4 +1,4 @@
-library hmi_widgets_validator;
+library;
 
 export 'src/core/validation/validator.dart';
 export 'src/core/validation/cases/validation_case.dart';

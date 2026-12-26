@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core_app_settings.dart';
-import 'live_axis.dart';
+import 'package:hmi_widgets/src/charts/live_chart/live_axis.dart';
 
 ///
 class LiveChartLegend extends StatelessWidget {

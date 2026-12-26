@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-const double _kDefaultIconSize = 24.0;
+const _kDefaultIconSize = 24.0;
 
 /// Signature for the callback invoked when a menu item is selected. The
 /// argument is the value of the [PopupMenuItem] that caused its menu to be
@@ -221,8 +221,8 @@ class PopupMenuButtonCustomState<T> extends State<PopupMenuButtonCustom<T>> {
   /// show the menu of the button with `globalKey.currentState.showButtonMenu`.
   void showButtonMenu() {
     final PopupMenuThemeData popupMenuTheme = PopupMenuTheme.of(context);
-    final RenderBox button = context.findRenderObject()! as RenderBox;
-    final RenderBox overlay = Navigator.of(context).overlay!.context.findRenderObject()! as RenderBox;
+    final button = context.findRenderObject()! as RenderBox;
+    final overlay = Navigator.of(context).overlay!.context.findRenderObject()! as RenderBox;
     final Offset offset;
     switch (widget.position) {
       case PopupMenuPosition.over:
@@ -232,7 +232,7 @@ class PopupMenuButtonCustomState<T> extends State<PopupMenuButtonCustom<T>> {
         offset = Offset(0.0, button.size.height - (widget.padding.vertical / 2)) + widget.offset;
         break;
     }
-    final RelativeRect position = RelativeRect.fromRect(
+    final position = RelativeRect.fromRect(
       Rect.fromPoints(
         button.localToGlobal(offset, ancestor: overlay),
         button.localToGlobal(button.size.bottomRight(Offset.zero) + offset, ancestor: overlay),
@@ -281,7 +281,7 @@ class PopupMenuButtonCustomState<T> extends State<PopupMenuButtonCustom<T>> {
     final bool enableFeedback = widget.enableFeedback
       ?? PopupMenuTheme.of(context).enableFeedback
       ?? true;
-    assert(debugCheckHasMaterialLocalizations(context));
+    assert(debugCheckHasMaterialLocalizations(context), 'PopupMenuButtonCustom requires MaterialLocalizations');
     if (widget.child != null) {
       return InkWell(
         onTap: widget.enabled ? showButtonMenu : null,

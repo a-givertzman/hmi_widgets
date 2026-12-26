@@ -1,11 +1,11 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core.dart';
 import 'package:hmi_core/hmi_core_app_settings.dart';
 import 'package:hmi_widgets/src/core/conditional_parent_widget.dart';
 import 'package:hmi_widgets/src/theme/app_theme_colors_extension.dart';
-import 'pointer_progress_indicator.dart';
-import 'text_value_indicator.dart';
+import 'package:hmi_widgets/src/indicators/value_indicators/pointer_progress_indicator.dart';
+import 'package:hmi_widgets/src/indicators/value_indicators/text_value_indicator.dart';
 ///
 enum IndicationStyle {
   bar,

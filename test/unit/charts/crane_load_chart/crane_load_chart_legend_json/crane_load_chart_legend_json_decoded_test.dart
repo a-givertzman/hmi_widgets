@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hmi_core/hmi_core_failure.dart';
 import 'package:hmi_core/hmi_core_result.dart';
@@ -6,7 +6,7 @@ import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_chart_legend_
 import 'package:hmi_widgets/src/core/colors/gradient_colors.dart';
 import 'fake_json_list.dart';
 void main() {
-  void _expectColors(List<List<Color>> actual, List<List<Color>> expected) {
+  void expectColors(List<List<Color>> actual, List<List<Color>> expected) {
     // ignore: deprecated_member_use
     final actualInts = actual.map((list) => list.map((color) => color.value).toList()).toList();
     // ignore: deprecated_member_use
@@ -19,11 +19,11 @@ void main() {
         {
           'list': [
               {
-                "abcdefghijklmnopqrstuvwxyzабвгдеёжзийклмнопрстуфхцчшъыьэюя": {"limit": 0.0, "color": "0"},
+                'abcdefghijklmnopqrstuvwxyzабвгдеёжзийклмнопрстуфхцчшъыьэюя': {'limit': 0.0, 'color': '0'},
               },
               {
-                "limit-0": {"limit": -1.0, "color": "1"}, 
-                "1234567890!\"@#№;\$%^:&?*()_-=+": {"limit": -2.0, "color": "2"}, 
+                'limit-0': {'limit': -1.0, 'color': '1'}, 
+                '1234567890!"@#№;\$%^:&?*()_-=+': {'limit': -2.0, 'color': '2'}, 
               },
           ],
           'limits': const [
@@ -36,21 +36,21 @@ void main() {
           ],
           'names': const [
             ['abcdefghijklmnopqrstuvwxyzабвгдеёжзийклмнопрстуфхцчшъыьэюя'],
-            ['limit-0', '1234567890!\"@#№;\$%^:&?*()_-=+'],
+            ['limit-0', '1234567890!"@#№;\$%^:&?*()_-=+'],
           ],
         },
         {
           'list': [
               {
-                "blank": {"limit": 4999.0, "color": "0xFF42A5F5"},
-                "5 t": {"limit": 5000.0, "color": "0xffaa5577"}, 
-                "20 t": {"limit": 20000.0, "color": "0xff115577"}
+                'blank': {'limit': 4999.0, 'color': '0xFF42A5F5'},
+                '5 t': {'limit': 5000.0, 'color': '0xffaa5577'}, 
+                '20 t': {'limit': 20000.0, 'color': '0xff115577'},
               },
               {
-                "blank": {"limit": 4999.0, "color": "0xFF42A5F5"}, 
-                "5 t": {"limit": 5000.0, "color": "0xffaa5577"}, 
-                "7 t": {"limit": 7000.0, "color": "0xffcc5577"}, 
-                "23 t": {"limit": 23000.0, "color": "0xffee5577"}
+                'blank': {'limit': 4999.0, 'color': '0xFF42A5F5'}, 
+                '5 t': {'limit': 5000.0, 'color': '0xffaa5577'}, 
+                '7 t': {'limit': 7000.0, 'color': '0xffcc5577'}, 
+                '23 t': {'limit': 23000.0, 'color': '0xffee5577'},
               },
           ],
           'limits': const [
@@ -79,7 +79,7 @@ void main() {
         },
       ];
       for (final config in validLegendConfigs) {
-        final list = config['list'] as List<Map<String, dynamic>>;
+        final list = config['list']! as List<Map<String, dynamic>>;
         final linearGradientColors = [Colors.white, Colors.black];
         final legendJson = CraneLoadChartLegendJson(
           jsonList: FakeJsonList(Ok(list)),
@@ -95,9 +95,9 @@ void main() {
           config['limits'],
           reason: 'Invalid limits conversion',
         );
-        _expectColors(
-          decodedLegend['colors'] as List<List<Color>>,
-          config['colors'] as List<List<Color>>,
+        expectColors(
+          decodedLegend['colors']! as List<List<Color>>,
+          config['colors']! as List<List<Color>>,
         );
         // expect(
         //   decodedLegend['colors'],
@@ -107,7 +107,7 @@ void main() {
         expect(
           decodedLegend['names'], 
           config['names'],
-          reason: 'Invalid names conversion'
+          reason: 'Invalid names conversion',
         );
       }
     });
@@ -115,28 +115,28 @@ void main() {
       final invalidJsonConfigs = [
         [
           {
-            "a": {"limit": true, "color": "0"},
+            'a': {'limit': true, 'color': '0'},
           },
           {
-            "b": {"limit": '-1.0', "color": "1"}, 
-            "c": {"limit": -2.0, "color": false}, 
+            'b': {'limit': '-1.0', 'color': '1'}, 
+            'c': {'limit': -2.0, 'color': false}, 
           },
         ],
         [
           {
-            "a": {"limit": 0.0, "color": "abcdefghij"},
+            'a': {'limit': 0.0, 'color': 'abcdefghij'},
           },
           {
-            "b": {"limit": -1.0, "color": "1"}, 
+            'b': {'limit': -1.0, 'color': '1'}, 
           },
           {
-            "c": {"limit": [-2.0], "color": "2"}, 
+            'c': {'limit': [-2.0], 'color': '2'}, 
           },
         ],
       ];
       for (final invalidConfig in invalidJsonConfigs) {
         final legendData = CraneLoadChartLegendJson(
-          gradientColors: GradientColors(
+          gradientColors: const GradientColors(
             gradient: LinearGradient(colors: []),
           ),
           jsonList: FakeJsonList(Ok(invalidConfig)),
@@ -144,7 +144,7 @@ void main() {
         expect(
           legendData.decoded,
           throwsA(isA<Failure>()),
-          reason: 'Error wasn\'t thrown on invalid json'
+          reason: 'Error wasn\'t thrown on invalid json',
         );
       }
     });

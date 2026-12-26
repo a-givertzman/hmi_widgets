@@ -5,30 +5,30 @@ import 'package:hmi_widgets/src/core/validation/cases/only_double_validation_cas
 
 void main() {
   group('OnlyDoubleValidationCase', () {
-    test('is satisfied by any double', () async {
-      final log = Log('OnlyDoubleValidationCase.test');
+    test('is satisfied by any double', () {
+      const log = Log('OnlyDoubleValidationCase.test');
       Log.initialize();    
       final List<(int, String, Result<void, void>)> testData = [
-        (02, '10', Ok(null)),
-        (03, '10.10', Ok(null)),
-        (03, '+10.10', Ok(null)),
-        (03, '-10.10', Ok(null)),
-        (04, '.10', Ok(null)),
-        (05, '10.', Err(null)),
-        (06, '0.1 10.', Err(null)),
-        (07, '0.1 .10', Err(null)),
-        (07, '0.1 0.1', Err(null)),
-        (08, '0.1e', Err(null)),
-        (09, '0e1', Err(null)),
-        (10, '0d1', Err(null)),
-        (11, 'e01', Err(null)),
-        (12, 'e', Err(null)),
+        (02, '10', const Ok(null)),
+        (03, '10.10', const Ok(null)),
+        (03, '+10.10', const Ok(null)),
+        (03, '-10.10', const Ok(null)),
+        (04, '.10', const Ok(null)),
+        (05, '10.', const Err(null)),
+        (06, '0.1 10.', const Err(null)),
+        (07, '0.1 .10', const Err(null)),
+        (07, '0.1 0.1', const Err(null)),
+        (08, '0.1e', const Err(null)),
+        (09, '0e1', const Err(null)),
+        (10, '0d1', const Err(null)),
+        (11, 'e01', const Err(null)),
+        (12, 'e', const Err(null)),
       ];
-      final validationCase = OnlyDoubleValidationCase();
+      const validationCase = OnlyDoubleValidationCase();
       for (final item in testData) {
-        int step = item.$1;
-        String value = item.$2;
-        Result<void, void> target = item.$3;
+        final int step = item.$1;
+        final String value = item.$2;
+        final Result<void, void> target = item.$3;
         final result = validationCase.isSatisfiedBy(value);
         log.debug(' | step $step  value: $value,   result: $result');
         switch (target) {
@@ -39,30 +39,30 @@ void main() {
         }
       }
     });
-    test('is satisfied by only pisitive double', () async {
-      final log = Log('OnlyDoubleValidationCase.test');
+    test('is satisfied by only pisitive double', () {
+      const log = Log('OnlyDoubleValidationCase.test');
       Log.initialize();    
       final List<(int, String, Result<void, void>)> testData = [
-        (02, '10', Ok(null)),
-        (03, '10.10', Ok(null)),
-        (03, '+10.10', Ok(null)),
-        (03, '-10.10', Err(null)),
-        (04, '.10', Ok(null)),
-        (05, '10.', Err(null)),
-        (06, '0.1 10.', Err(null)),
-        (07, '0.1 .10', Err(null)),
-        (07, '0.1 0.1', Err(null)),
-        (08, '0.1e', Err(null)),
-        (09, '0e1', Err(null)),
-        (10, '0d1', Err(null)),
-        (11, 'e01', Err(null)),
-        (12, 'e', Err(null)),
+        (02, '10', const Ok(null)),
+        (03, '10.10', const Ok(null)),
+        (03, '+10.10', const Ok(null)),
+        (03, '-10.10', const Err(null)),
+        (04, '.10', const Ok(null)),
+        (05, '10.', const Err(null)),
+        (06, '0.1 10.', const Err(null)),
+        (07, '0.1 .10', const Err(null)),
+        (07, '0.1 0.1', const Err(null)),
+        (08, '0.1e', const Err(null)),
+        (09, '0e1', const Err(null)),
+        (10, '0d1', const Err(null)),
+        (11, 'e01', const Err(null)),
+        (12, 'e', const Err(null)),
       ];
-      final validationCase = OnlyDoubleValidationCase(onlyPositive: true);
+      const validationCase = OnlyDoubleValidationCase(onlyPositive: true);
       for (final item in testData) {
-        int step = item.$1;
-        String value = item.$2;
-        Result<void, void> target = item.$3;
+        final int step = item.$1;
+        final String value = item.$2;
+        final Result<void, void> target = item.$3;
         final result = validationCase.isSatisfiedBy(value);
         log.debug(' | step $step  value: $value,   result: $result');
         switch (target) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_chart_legend_data.dart';
 import 'fake_legend_json.dart';
@@ -34,17 +34,17 @@ void main() {
         expect(
           await legendData.limits,
           data['limits'],
-          reason: 'Passed limits is not equals to it\'s origin.'
+          reason: 'Passed limits is not equals to it\'s origin.',
         );
         expect(
           await legendData.colors,
           data['colors'],
-          reason: 'Passed colors is not equals to it\'s origin.'
+          reason: 'Passed colors is not equals to it\'s origin.',
         );
         expect(
           await legendData.names,
           data['names'],
-          reason: 'Passed names is not equals to it\'s origin.'
+          reason: 'Passed names is not equals to it\'s origin.',
         ); 
       }
     });
@@ -86,7 +86,7 @@ void main() {
             await legendData.names;
           }, 
           throwsA(isA<AssertionError>()),
-          reason: 'Error wasn\'t thrown on invalid json.'
+          reason: 'Error wasn\'t thrown on invalid json.',
         );
       }
     });

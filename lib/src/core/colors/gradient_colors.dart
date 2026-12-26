@@ -7,8 +7,8 @@ class GradientColors {
   /// Provides color sampling from gradient.
   /// [gradient] - a gradient to sample colors from.
   const GradientColors({
-    required LinearGradient gradient,
-  }) : gradient = gradient;
+    required this.gradient,
+  });
   ///
   /// Get specific color from a gradient.
   /// [position] - value from 0.0 to 1.0
@@ -20,7 +20,7 @@ class GradientColors {
   /// Get multiple equally spaced colors from a gradient.
   /// [count] - desired count of sampled colors.
   List<Color> sampleMany(int count) {
-    assert(count > 0);
+    assert(count > 0, 'Count must be greater than 0');
     final gradientStops = gradient.stops ?? _generateStops(gradient.colors.length);
     final sampleStops = _generateStops(count);
     return sampleStops

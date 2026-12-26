@@ -1,13 +1,13 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
-import 'live_axis.dart';
-import 'x_title.dart';
-import 'y_title.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:hmi_widgets/src/charts/live_chart/live_axis.dart';
+import 'package:hmi_widgets/src/charts/live_chart/x_title.dart';
+import 'package:hmi_widgets/src/charts/live_chart/y_title.dart';
 
 ///
 /// Chart that draws multiple signals:
-/// - point values taken from [points] Map<String, List<FlSpot>>,
-/// - view data for each signal taken from [axesData] Map<String, LiveAxis>.
+/// - point values taken from [points] Map&lt;String, List&lt;FlSpot&gt;&gt;,
+/// - view data for each signal taken from [axesData] Map&lt;String, LiveAxis&gt;.
 class LiveChart extends StatelessWidget {
   final double? _minX;
   final double? _maxX;
@@ -19,8 +19,8 @@ class LiveChart extends StatelessWidget {
   final Map<String, List<FlSpot>> _points;
   ///
   /// Chart that draws multiple signals:
-  /// - point values taken from [points] Map<String, List<FlSpot>>,
-  /// - view data for each signal taken from [axesData] Map<String, LiveAxis>.
+  /// - point values taken from [points] Map&lt;String, List&lt;FlSpot&gt;&gt;,
+  /// - view data for each signal taken from [axesData] Map&lt;String, LiveAxis&gt;.
   const LiveChart({
     super.key,
     required double? minX,
@@ -51,7 +51,7 @@ class LiveChart extends StatelessWidget {
         minY: _minY,
         maxY: _maxY,
         lineBarsData: _lineBarsData,
-        clipData: FlClipData.all(),
+        clipData: const FlClipData.all(),
         borderData: FlBorderData(show: false),
         gridData: FlGridData(
           show: true,
@@ -97,7 +97,7 @@ class LiveChart extends StatelessWidget {
       ).toList();
   }
   ///
-  AxisTitles get _hiddenTitles => AxisTitles(
+  AxisTitles get _hiddenTitles => const AxisTitles(
     sideTitles: SideTitles(
       showTitles: false,
     ),

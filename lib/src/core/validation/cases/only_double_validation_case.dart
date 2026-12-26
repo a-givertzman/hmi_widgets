@@ -23,7 +23,7 @@ class OnlyDoubleValidationCase implements ValidationCase {
   //
   @override
   Result<void, Failure> isSatisfiedBy(String? value) {
-    String onlyPos = '';
+    var onlyPos = '';
     if(value != null && value.isNotEmpty) {
       final regex = RegExp(r'^[-+]?[\d]*\.?[\d]+$');
       final matches = regex.allMatches(value);
@@ -33,7 +33,7 @@ class OnlyDoubleValidationCase implements ValidationCase {
         if (onlyPositive && val <= 0) {
           onlyPos = 'Positive';
         } else {
-          return Ok(null);
+          return const Ok(null);
         }
       }
     }

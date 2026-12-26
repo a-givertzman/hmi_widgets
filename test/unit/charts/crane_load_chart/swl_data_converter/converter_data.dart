@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 ///
 ///              SWL COLORING (FAKE VALUES)
 ///     0.0   4631.56   11,387.42  18,555.321  23000.23
@@ -16,7 +16,7 @@ const height = 500.0;
 const width = 500.0;
 const converterData = [
   {
-    'input_point': Offset(0, 0),
+    'input_point': Offset.zero,
     'output_point': Offset(0, 500),
     'swl': [0.0, 20000.0],
     'color': [first, forth],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core_entities.dart';
 import 'package:hmi_core/hmi_core_log.dart';
 import 'package:hmi_widgets/src/theme/app_theme_colors_extension.dart';
@@ -24,7 +24,7 @@ class TextValueIndicator extends StatefulWidget {
 
   ///
   const TextValueIndicator({
-    Key? key,
+    super.key,
     Stream<DsDataPoint<num>>? stream,
     int fractionDigits = 0,
     String valueUnit = '',
@@ -55,8 +55,7 @@ class TextValueIndicator extends StatefulWidget {
     _highColor = highColor,
     _lowColor = lowColor,
     _criticalColor = criticalColor,
-    _critical2Color = critical2Color,
-    super(key: key);
+    _critical2Color = critical2Color;
   //
   @override
   // ignore: no_logic_in_create_state

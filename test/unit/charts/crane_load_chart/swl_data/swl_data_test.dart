@@ -41,12 +41,12 @@ void main() {
         },
       ];
       for (final entry in swlTestData) {
-        final textX = entry['text_x'] as String;
-        final textY = entry['text_y'] as String;
-        final textSwls = entry['text_swl'] as List<String>;
-        final x = entry['x'] as List<double>;
-        final y = entry['y'] as List<double>;
-        final swl = entry['swl'] as List<List<double>>;
+        final textX = entry['text_x']! as String;
+        final textY = entry['text_y']! as String;
+        final textSwls = entry['text_swl']! as List<String>;
+        final x = entry['x']! as List<double>;
+        final y = entry['y']! as List<double>;
+        final swl = entry['swl']! as List<List<double>>;
         final swlData = SwlData(
           xCsvFile: FakeTextFile(textX), 
           yCsvFile: FakeTextFile(textY), 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core_failure.dart';
 import 'package:hmi_core/hmi_core_json.dart';
 import 'package:hmi_core/hmi_core_result.dart';
@@ -35,7 +35,8 @@ class CraneLoadChartLegendJson {
             // final colors = <Color>[];
             final names = <String>[];
             for (final entry in map.entries) {
-              limits.add(entry.value['limit']);
+              final value = entry.value as Map<String,dynamic>;
+              limits.add(value['limit']);
               // colors.add(
               //   Color(
               //     int.parse(entry.value['color']),
@@ -52,8 +53,8 @@ class CraneLoadChartLegendJson {
           },
         ),
       ).onError((error, stackTrace) => throw Failure.pass(
-        "CraneLoadChartLegendJson.decoded", 
+        'CraneLoadChartLegendJson.decoded', 
         error,
-      ));
+      ),);
   }
 }

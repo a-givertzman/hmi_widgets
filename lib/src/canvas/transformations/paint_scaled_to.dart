@@ -54,7 +54,7 @@ class PaintScaledTo implements PaintItem {
     PaintJoined(
       items
         .map((item) => (item, Offset.zero))
-        .toList()
+        .toList(),
     ),
     targetDimension: targetDimension,
   );

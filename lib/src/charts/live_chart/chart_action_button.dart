@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 ///
 class ChartActionButton extends StatelessWidget {
   final String? _tooltip;
@@ -20,7 +20,7 @@ class ChartActionButton extends StatelessWidget {
     return Container(
       decoration: ShapeDecoration(
       color: Theme.of(context).colorScheme.primary,
-      shape: CircleBorder(),
+      shape: const CircleBorder(),
     ),
       child: IconButton(
         tooltip: _tooltip,

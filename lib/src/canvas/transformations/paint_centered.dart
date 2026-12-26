@@ -75,7 +75,7 @@ class PaintCentered implements PaintItem {
     PaintJoined(
       items
         .map((item) => (item, Offset.zero))
-        .toList()
+        .toList(),
     ),
     direction: direction,
   );
@@ -89,7 +89,7 @@ class PaintCentered implements PaintItem {
       CenteringDirection.both => center,
     };
     final transformationMatrix = Matrix4.identity()
-      ..translate(translation.dx, translation.dy);
+      ..translateByVector2(Vector2(translation.dx, translation.dy));
     return _item.path(size).transform(transformationMatrix.storage);
   }
   //

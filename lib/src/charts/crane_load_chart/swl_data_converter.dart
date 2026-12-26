@@ -1,8 +1,8 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_chart_data.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_chart_legend_data.dart';
-import 'swl_data.dart';
+import 'package:hmi_widgets/src/charts/crane_load_chart/swl_data.dart';
 
 ///
 /// Converts swl data from three separated arrays
@@ -59,9 +59,9 @@ class SwlDataConverter implements CraneLoadChartData {
   ///
   List<Offset> _convertPoints(List<double> x, List<double> y) {
     final List<Offset> points = [];
-    // TODO remove max after dimensions checked in the SwlData
+    // TODO(a-givertzman): remove max after dimensions checked in the SwlData
     final count = max(x.length, y.length);
-    for (int i = 0; i < count; i++) {
+    for (var i = 0; i < count; i++) {
       final dx = (x[i] - _rawMinX) / _xScale;
       final dy = _height - (y[i] - _rawMinY) / _yScale;
       points.add(Offset(dx, dy));
@@ -96,7 +96,7 @@ class SwlDataConverter implements CraneLoadChartData {
     final segments = <_Gap>[
       _Gap(0.0, limits.first),
     ];
-    for(int i = 0; i < limits.length-1; i++) {
+    for(var i = 0; i < limits.length-1; i++) {
       segments.add(_Gap(limits.elementAt(i), limits.elementAt(i+1)));
     }
     return segments;

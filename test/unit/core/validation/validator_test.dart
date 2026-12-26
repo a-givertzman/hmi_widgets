@@ -37,8 +37,8 @@ void main() {
         },
       ];
       for(final item in validData) {
-        final cases = item['cases'] as List<ValidationCase>;
-        final string = item['string'] as String;
+        final cases = item['cases']! as List<ValidationCase>;
+        final string = item['string']! as String;
         expect(Validator(cases: cases).editFieldValidator(string), isNull);
       }
     });
@@ -94,9 +94,9 @@ void main() {
         },
       ];
       for(final item in invalidData) {
-        final cases = item['cases'] as List<ValidationCase>;
-        final string = item['string'] as String;
-        final errorMessage = item['message'] as String;
+        final cases = item['cases']! as List<ValidationCase>;
+        final string = item['string']! as String;
+        final errorMessage = item['message']! as String;
         expect(
           Validator(cases: cases).editFieldValidator(string), 
           equals(errorMessage),

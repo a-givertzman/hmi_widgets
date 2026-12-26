@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core.dart';
 ///
 class ShowDotsSwitch extends StatelessWidget {
@@ -18,7 +18,7 @@ class ShowDotsSwitch extends StatelessWidget {
     return Container(
       decoration: ShapeDecoration(
         color: Theme.of(context).colorScheme.primary,
-        shape: CircleBorder(),
+        shape: const CircleBorder(),
       ),
       child: IconButton(
         tooltip: _isOn ? 'Draw lines'.loc : 'Draw dots'.loc,

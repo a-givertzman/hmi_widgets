@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/swl_data_cache.dart';
 import 'package:hmi_core/hmi_core_app_settings.dart';
 ///
@@ -12,7 +12,7 @@ class CraneLoadChartLegendWidget extends StatelessWidget {
   final double _colorMarkSize;
   ///
   const CraneLoadChartLegendWidget({
-    Key? key,
+    super.key,
     required SwlDataCache swlDataCache,
     required int swlIndex,
     required double width,
@@ -25,8 +25,7 @@ class CraneLoadChartLegendWidget extends StatelessWidget {
     _padding = padding,
     _margin = margin,
     _swlIndex = swlIndex, 
-    _colorMarkSize = colorMarkSize,
-    super(key: key);
+    _colorMarkSize = colorMarkSize;
   //
   @override
   Widget build(BuildContext context) {
@@ -67,7 +66,7 @@ class CraneLoadChartLegendWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${names.elementAt(i)}',
+                    names.elementAt(i),
                     softWrap: false,
                     overflow: TextOverflow.fade,
                     style: DefaultTextStyle.of(context).style.copyWith(

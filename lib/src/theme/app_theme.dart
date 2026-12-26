@@ -1,4 +1,4 @@
-import "package:flutter/material.dart";
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/src/theme/dark_high_contrast_theme.dart';
 import 'package:hmi_widgets/src/theme/dark_theme.dart';
 import 'package:hmi_widgets/src/theme/dark_old_theme.dart';

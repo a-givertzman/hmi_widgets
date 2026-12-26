@@ -7,7 +7,7 @@ class LocalizedDateTimeIndicator extends StatelessWidget {
   final Stream<DateTime>? _stream;
   final TextStyle? _style;
   ///
-  LocalizedDateTimeIndicator({
+  const LocalizedDateTimeIndicator({
     super.key,
     Stream<DateTime>? stream,
     TextStyle? style,

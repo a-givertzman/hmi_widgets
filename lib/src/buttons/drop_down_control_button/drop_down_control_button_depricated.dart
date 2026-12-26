@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core_entities.dart';
 import 'package:hmi_core/hmi_core_log.dart';
 import 'package:hmi_networking/hmi_networking.dart';
@@ -21,7 +21,7 @@ class DropDownControlButtonDepricated extends StatefulWidget {
   final String? _label;
   ///
   const DropDownControlButtonDepricated({
-    Key? key,
+    super.key,
     Stream<bool>? disabledStream,
     Map<int, Stream<bool>>? itemsDisabledStreams,
     double? width,
@@ -42,8 +42,7 @@ class DropDownControlButtonDepricated extends StatefulWidget {
     _responseTagName = responseTagName,
     _items = items,
     _tooltip = tooltip,
-    _label = label,
-    super(key: key);
+    _label = label;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -78,9 +77,9 @@ class _DropDownControlButtonState extends State<DropDownControlButtonDepricated>
   final List<StreamSubscription> _itemDisabledSuscriptions = [];
   final Map<int, bool> _itemsDisabled = {};
   late AnimationController _animationController;
-  int _lastSelectedValue = -1;
-  bool _isDisabled = false;
-  final StreamController<DoubleContainer<DsDataPoint<int>, bool>> _streamController = StreamController<DoubleContainer<DsDataPoint<int>, bool>>();
+  var _lastSelectedValue = -1;
+  var _isDisabled = false;
+  final _streamController = StreamController<DoubleContainer<DsDataPoint<int>, bool>>();
   ///
   _DropDownControlButtonState({
     required Stream<bool>? isDisabledStream,
@@ -136,8 +135,7 @@ class _DropDownControlButtonState extends State<DropDownControlButtonDepricated>
         );
       });
     }
-    final isDisabledStream = _isDisabledStream ?? const Stream.empty();
-    isDisabledStream.listen((event) {
+    _isDisabledStream?.listen((event) {
       _streamController.add(
         DoubleContainer<DsDataPoint<int>, bool>(value2: event),
       );      
@@ -204,7 +202,7 @@ class _DropDownControlButtonState extends State<DropDownControlButtonDepricated>
                   value: index,
                   enabled: !_itemIsDisabled(index),
                   onTap: () {
-                    // TODO onTap action to be implemented
+                    // TODO(a-givertzman): onTap action to be implemented
                   },
                   child: Text(
                     item,
@@ -317,7 +315,7 @@ class _DropDownControlButtonState extends State<DropDownControlButtonDepricated>
   //
   @override
   void dispose() {
-    for (var suscription in _itemDisabledSuscriptions) {
+    for (final suscription in _itemDisabledSuscriptions) {
       suscription.cancel();
     }
     super.dispose();

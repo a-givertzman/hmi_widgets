@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/hmi_widgets.dart';
 ///
 class CanvasPage extends StatelessWidget {
@@ -18,7 +18,7 @@ class CanvasPage extends StatelessWidget {
               height: 600,
             )
             .translate(const Offset(0, 600))
-            .flip(PaintFlipDirection.vertical)
+            .flip(PaintFlipDirection.vertical),
           ],
         ),
       ),

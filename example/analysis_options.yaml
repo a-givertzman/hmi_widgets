@@ -1,9 +1,51 @@
 include: package:flutter_lints/flutter.yaml
-# Additional information about this file can be found at
-# https://dart.dev/guides/language/analysis-options
 
+linter:
+  rules:
+    no_logic_in_create_state: false
+    prefer_const_declarations: true
+    prefer_const_constructors: true
+    avoid_void_async: true
+    unnecessary_async: true
+    unnecessary_await_in_return: true
+    cancel_subscriptions: true
+    close_sinks: true
+    prefer_single_quotes: true
+    use_named_constants: true
+    require_trailing_commas: true
+    always_use_package_imports: true
+    prefer_null_aware_method_calls: true
+    prefer_if_elements_to_conditional_expressions: true
+    prefer_final_locals: true
+    prefer_final_in_for_each: true
+    prefer_asserts_with_message: true
+    prefer_asserts_in_initializer_lists: true
+    parameter_assignments: true
+    omit_obvious_property_types: true
+    omit_obvious_local_variable_types: true
+    noop_primitive_operations: true
+    no_literal_bool_comparisons: true
+    no_adjacent_strings_in_list: true
+    missing_code_block_language_in_doc_comment: true
+    literal_only_boolean_expressions: true
+    flutter_style_todos: true
+    combinators_ordering: true
+    cast_nullable_to_non_nullable: true
+    cascade_invocations: true
+    avoid_unused_constructor_parameters: true
+    avoid_dynamic_calls: true
+    always_declare_return_types: true
+    # prefer_expression_function_bodies: true
+    # directives_ordering: true
+    # sort_pub_dependencies: true
+    # switch_on_type: true
+    # unnecessary_lambdas: true
 
 analyzer:
+  language:
+    # strict-casts: true
+    # strict-inference: true
+    # strict-raw-types: true
   # strong-mode:
     # implicit-casts: false
   errors:
@@ -11,33 +53,12 @@ analyzer:
     # missing_return: error
     # must_be_imutable: error
     # sort_unnamed_constructors_first: ignore
-  plugins:
-    - dart_code_metrics
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
-dart_code_metrics:
-  anti-patterns:
-    - long-method
-    - long-parameter-list
-  metrics:
-    cyclomatic-complexity: 20
-    maximum-nesting-level: 10
-    number-of-parameters: 4
-    source-lines-of-code: 50
-    technical-debt:
-      threshold: 1
-      todo-cost: 4
-      ignore-cost: 8
-      ignore-for-file-cost: 16
-      as-dynamic-cost: 16
-      depricated-annotations: 2
-      file-nullsafety-migration: 2
-      unit-type: "hour"
-  metrics-exclude:
-    - test/**
-  rules:
-    # - newline-before-return
-    - no-boolean-literal-compare
-    - no-empty-block
-    - prefer-trailing-comma
-    # - prefer-conditional-expressions
-    - no-equal-then-else

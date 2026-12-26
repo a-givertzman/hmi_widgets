@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 ///
 /// Colors indicating the state of a UI element or data point
 class StateColors {

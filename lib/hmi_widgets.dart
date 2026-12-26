@@ -1,4 +1,4 @@
-library hmi_widgets;
+library;
 //
 // core
 export 'src/core/lazy_loadable.dart';

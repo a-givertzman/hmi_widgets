@@ -1,4 +1,4 @@
-import 'crane_load_chart_legend_data.dart';
+import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_chart_legend_data.dart';
 ///
 abstract class CraneLoadChartData {
   /// The height of the CraneLoadChart widget canvas, px

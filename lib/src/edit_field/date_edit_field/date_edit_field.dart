@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 ///
@@ -9,7 +9,7 @@ class DateEditField extends StatefulWidget {
   final void Function(DateTime?)? _onSubmitted;
   ///
   const DateEditField({
-    Key? key,
+    super.key,
     String? label,
     void Function(DateTime?)? onChanged,
     void Function(DateTime?)? onComplete,
@@ -18,8 +18,7 @@ class DateEditField extends StatefulWidget {
     _label = label,
     _onChanged = onChanged,
     _onComplete = onComplete,
-    _onSubmitted = onSubmitted,
-    super(key: key);
+    _onSubmitted = onSubmitted;
   //
   @override
   State<StatefulWidget> createState() {
@@ -40,7 +39,7 @@ class _DateEditFieldState extends State<DateEditField> {
   final void Function(DateTime?)? _onComplete;
   final void Function(DateTime?)? _onSubmitted;
   AutovalidateMode _autovalidateMode = AutovalidateMode.disabled;
-  final TextEditingController _textController = TextEditingController();
+  final _textController = TextEditingController();
   DateTime? _dateTime;
   ///
   _DateEditFieldState({
@@ -67,7 +66,7 @@ class _DateEditFieldState extends State<DateEditField> {
       decoration: InputDecoration(
         counterText: '',
         label: _label != null ? Text(_label!) : null,
-        errorStyle: TextStyle(height: 0),
+        errorStyle: const TextStyle(height: 0),
         errorBorder: UnderlineInputBorder(
           borderSide: BorderSide(color: Theme.of(context).colorScheme.error, width: 2.0),
         ),
@@ -170,10 +169,10 @@ class DateInputFormatter extends TextInputFormatter {
   }
   ///
   String _addSeperators(String value, String seperator) {
-    value = value.replaceAll(RegExp(r"\D"), '');
+    final clearedValue = value.replaceAll(RegExp(r'\D'), '');
     var newString = '';
-    for (int i = 0; i < value.length; i++) {
-      newString += value[i];
+    for (var i = 0; i < clearedValue.length; i++) {
+      newString += clearedValue[i];
       if (i == 1) {
         newString += seperator;
       }
@@ -186,9 +185,9 @@ class DateInputFormatter extends TextInputFormatter {
   ///
   TextSelection updateCursorPosition(TextEditingValue oldValue, TextEditingValue newValue) {
     if (oldValue.text.length == 1 && newValue.text.length == 2) {
-        return TextSelection.fromPosition(TextPosition(offset: 3));
+        return TextSelection.fromPosition(const TextPosition(offset: 3));
     } else if (oldValue.text.length == 4 && newValue.text.length == 5) {
-        return TextSelection.fromPosition(TextPosition(offset: 6));
+        return TextSelection.fromPosition(const TextPosition(offset: 6));
     }
     return newValue.selection;
   }

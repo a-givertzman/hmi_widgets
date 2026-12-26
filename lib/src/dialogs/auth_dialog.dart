@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core.dart';
 import 'package:hmi_core/hmi_core_app_settings.dart';
 import 'package:hmi_networking/hmi_networking.dart';
@@ -10,15 +10,14 @@ class AuthDialog extends StatefulWidget {
   final Duration? _flushBarDuration;
   ///
   const AuthDialog({
-    Key? key,
+    super.key,
     AppUserSingle? currentUser,
     required Authenticate auth,
     Duration? flushBarDuration,
   }) : 
     _currentUser = currentUser,
     _auth = auth,
-    _flushBarDuration = flushBarDuration,
-    super(key: key);
+    _flushBarDuration = flushBarDuration;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -34,7 +33,7 @@ class _AuthDialogState extends State<AuthDialog> {
   static const _log = Log('_AuthDialogState');
   final AppUserSingle? _currentUser;
   final Duration? _flushBarDuration;
-  late Authenticate _auth;
+  late final Authenticate _auth;
   late UserLogin _userLogin;
   late UserPassword _userPass;
   _AuthDialogState({
@@ -197,21 +196,27 @@ class _AuthDialogState extends State<AuthDialog> {
           .then((authResult) {
             if (authResult.authenticated) {
               final flushBarDurationOnSucces = flushBarDuration * 0.2;
-              BottomMessage.confirmation(
-                displayDuration: flushBarDurationOnSucces,
-                title: 'Authentication'.loc,
-                message: authResult.message,
-              ).show(context);
+              if(context.mounted) {
+                BottomMessage.confirmation(
+                  displayDuration: flushBarDurationOnSucces,
+                  title: 'Authentication'.loc,
+                  message: authResult.message,
+                ).show(context);
+              }
               Future.delayed(flushBarDurationOnSucces)
                 .then((_) {
-                  Navigator.of(context).pop<AuthResult>(authResult);
+                  if(context.mounted) {
+                    Navigator.of(context).pop<AuthResult>(authResult);
+                  }
                 });
             } else {
-              BottomMessage.error(
-                displayDuration: flushBarDuration,
-                title: 'Authentication'.loc,
-                message: authResult.message,
-              ).show(context);
+              if(context.mounted) {
+                BottomMessage.error(
+                  displayDuration: flushBarDuration,
+                  title: 'Authentication'.loc,
+                  message: authResult.message,
+                ).show(context);
+              }
             }
           });
       } else {

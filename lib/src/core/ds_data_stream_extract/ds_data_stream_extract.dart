@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core_entities.dart';
 import 'package:hmi_widgets/src/core/colors/state_colors.dart';
 import 'package:hmi_widgets/src/core/ds_data_stream_extract/ds_data_point_extracted.dart';
@@ -9,7 +9,7 @@ class DsDataStreamExtract<T> {
   final List<StreamController<DsDataPointExtracted<T>>> _controllers = [];
   final Stream<DsDataPoint<T>>? _stream;
   final StateColors _stateColors;
-  bool _isActive = false;
+  var _isActive = false;
   ///
   DsDataStreamExtract({
     required Stream<DsDataPoint<T>>? stream,
@@ -24,7 +24,7 @@ class DsDataStreamExtract<T> {
       final stream = _stream;
       if (stream != null) {
         stream.listen((point) {
-          for (var controller in _controllers) {    
+          for (final controller in _controllers) {    
             if (!controller.isClosed) {
               controller.add(
                 DsDataPointExtracted(

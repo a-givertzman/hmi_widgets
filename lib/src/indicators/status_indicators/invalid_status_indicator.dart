@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core_entities.dart';
 import 'package:hmi_widgets/src/core/colors/state_colors.dart';
 ///
@@ -19,7 +19,7 @@ class InvalidStatusIndicator extends StatelessWidget {
   final Widget _child;
   ///
   const InvalidStatusIndicator({
-    Key? key,
+    super.key,
     Stream<DsDataPoint>? stream,
     required StateColors stateColors,
     double size = 8.0,
@@ -30,8 +30,7 @@ class InvalidStatusIndicator extends StatelessWidget {
     _statusColors = stateColors,
     _size = size,
     _padding = padding ?? size,
-    _child = child,
-    super(key: key);
+    _child = child;
   //
   @override
   Widget build(BuildContext context) {

@@ -55,8 +55,8 @@ void main() {
         },
       ];
       for (final entry in oilTestData) {
-        final oilJsonMap = entry['json_map'] as Map<String, Map<String, dynamic>>;
-        final names = entry['names'] as List<String>;
+        final oilJsonMap = entry['json_map']! as Map<String, Map<String, dynamic>>;
+        final names = entry['names']! as List<String>;
         final oilData = OilData(
           jsonMap: FakeJsonMap(Ok(oilJsonMap)),
         );

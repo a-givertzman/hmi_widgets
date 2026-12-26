@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:collection';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/swl_data_cache.dart';
-import 'crane_load_chart_legend_widget.dart';
-import 'crane_load_point_painter.dart';
+import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_chart_legend_widget.dart';
+import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_point_painter.dart';
 
 /// диаграмма нагрузки крана
 /// загружает координаты x, y, положения крана
@@ -30,7 +30,7 @@ class CraneLoadChart extends StatefulWidget {
   ///
   /// [swlLimitSet] Обязательно должен быть отсортирован по возрастанию
   const CraneLoadChart({
-    Key? key,
+    super.key,
     Stream<DsDataPoint<int>>? swlIndexStream,
     required double xAxisValue,
     required double yAxisValue,
@@ -56,8 +56,7 @@ class CraneLoadChart extends StatefulWidget {
     _gridColor = gridColor,
     _gridType = gridType,
     _pointSize = pointSize,
-    _legendWidth = legendWidth,
-    super(key: key);
+    _legendWidth = legendWidth;
   //
   @override
   // ignore: no_logic_in_create_state
@@ -97,7 +96,7 @@ class _CraneLoadChartState extends State<CraneLoadChart> {
   final SwlDataCache _swlDataCache;
   final double _legendWidth;
   final bool _showGrid;
-  int _swlIndex = 0;
+  var _swlIndex = 0;
   // late Image? _background;
   ///
   _CraneLoadChartState({
@@ -140,8 +139,8 @@ class _CraneLoadChartState extends State<CraneLoadChart> {
     final swlIndexPointStream = _swlIndexPointStream;
     if (swlIndexPointStream != null) {
       _swlIndexStream = swlIndexPointStream.map((event) {
-        _log.debug('_CraneLoadChartState.swlIndexStream.listen] event: ', event);
-        _log.debug('_CraneLoadChartState.swlIndexStream.listen] event.status: ', event.status);
+        _log..debug('_CraneLoadChartState.swlIndexStream.listen] event: ', event)
+        ..debug('_CraneLoadChartState.swlIndexStream.listen] event.status: ', event.status);
         if (event.status == DsStatus.ok) {            
           _swlIndex = event.value;
         }
@@ -244,7 +243,7 @@ class _CraneLoadChartState extends State<CraneLoadChart> {
     final count = (rawSize / axisValue).round() + 1;
     final startIndex = skipFirst ? 1 : 0;
     final lastIndex = count - (skipLast ? 1 : 0); 
-    for (int i = startIndex; i < lastIndex; i++) {
+    for (var i = startIndex; i < lastIndex; i++) {
       final order = i * axisValue;
       final rawDx = order + rawMinCoord;
       final dx = (order / scale).round();

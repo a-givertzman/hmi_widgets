@@ -60,19 +60,20 @@ void main() {
       stateColors: stateColors,
     );
     for (final item in pointsData) {
-      final point = item['point'] as DsDataPoint<int>;
+      final point = item['point']! as DsDataPoint<int>;
       controller.add(point);
       final receivedExtractedPoint = await dsDataStreamExtract.stream.first;
-      expect(receivedExtractedPoint.color, item['color'] as Color, reason: 'Wrong color for point:\n\t$point!\n\tExpected ${item['color']}, but received ${receivedExtractedPoint.color}');
+      expect(receivedExtractedPoint.color, item['color']! as Color, reason: 'Wrong color for point:\n\t$point!\n\tExpected ${item['color']}, but received ${receivedExtractedPoint.color}');
       expect(receivedExtractedPoint.value, point.value, reason: 'Wrong value! Was changed from ${receivedExtractedPoint.value} to ${point.value}');
       expect(receivedExtractedPoint.status, point.status, reason: 'Wrong status! Was changed from ${receivedExtractedPoint.status} to ${point.status}');
     }
+    controller.close();
   });
   test('DsDataStreamExtract single stream ordering & consistensy', () async {
     final dsDataStreamExtract = DsDataStreamExtract(
       stream: Stream.fromIterable(
         pointsData.map(
-          (entry) => entry['point'] as DsDataPoint,
+          (entry) => entry['point']! as DsDataPoint,
         ),
       ),
       stateColors: stateColors,
@@ -83,10 +84,10 @@ void main() {
         onTimeout: (sink) => sink.close(),
       )
       .toList();
-    for (int i = 0; i < pointsData.length; i++) {
+    for (var i = 0; i < pointsData.length; i++) {
       final pointData = pointsData[i];
-      final point = pointData['point'] as DsDataPoint;
-      final color = pointData['color'] as Color;
+      final point = pointData['point']! as DsDataPoint;
+      final color = pointData['color']! as Color;
       expect(receivedExtractedPoints[i].color, color, reason: 'Wrong color for point:\n\t$point!\n\tExpected $color, but received ${receivedExtractedPoints[i].color}');
       expect(receivedExtractedPoints[i].value, point.value, reason: 'Wrong value! Was changed from ${receivedExtractedPoints[i].value} to ${point.value}');
       expect(receivedExtractedPoints[i].status, point.status, reason: 'Wrong status! Was changed from ${receivedExtractedPoints[i].status} to ${point.status}');

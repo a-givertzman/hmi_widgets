@@ -3,8 +3,8 @@ import 'package:example/pages/canvas/canvas_page.dart';
 import 'package:example/pages/charts/charts_page.dart';
 import 'package:example/pages/edit_fields/edit_fields_page.dart';
 import 'package:example/pages/process/process_page.dart';
-import 'package:flutter/material.dart';
-import 'home_menu_button.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:example/pages/home/home_menu_button.dart';
 ///
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
