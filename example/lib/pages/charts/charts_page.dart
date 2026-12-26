@@ -1,6 +1,6 @@
 import 'package:example/core/get_random_stream.dart';
 import 'package:example/pages/charts/fake_swl_data.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core.dart';
 import 'package:hmi_widgets/hmi_widgets.dart';
 import 'delayed_crane_load_chart_legend_data.dart';

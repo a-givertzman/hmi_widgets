@@ -1,5 +1,5 @@
 import 'package:example/core/get_random_stream.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/hmi_widgets.dart';
 ///
 class ProccessPage extends StatelessWidget {

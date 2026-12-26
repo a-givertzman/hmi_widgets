@@ -2,7 +2,7 @@ import 'dart:core';
 import 'package:hmi_core/hmi_core_entities.dart';
 import 'package:hmi_core/hmi_core_log.dart';
 import 'package:hmi_core/hmi_core_result.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_networking/hmi_networking.dart';
 import 'package:hmi_widgets/src/core/ds_data_stream_extract/ds_data_point_extracted.dart';
 import 'package:hmi_widgets/src/core/ds_data_stream_extract/ds_data_stream_extract.dart';

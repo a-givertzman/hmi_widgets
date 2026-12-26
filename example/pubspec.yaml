@@ -20,6 +20,7 @@ dependencies:
     git:
       url: https://github.com/a-givertzman/hmi_networking.git
       ref: 1.2.0-rc
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

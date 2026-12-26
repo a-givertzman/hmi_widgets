@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/src/core/colors/alarm_colors.dart';
 import 'package:hmi_widgets/src/core/colors/gradient_colors.dart';
 import 'package:hmi_widgets/src/core/colors/state_colors.dart';
 import 'package:hmi_widgets/src/theme/alarm_colors_extension.dart';
 import 'package:hmi_widgets/src/theme/chart_colors_extension.dart';
 import 'package:hmi_widgets/src/theme/state_colors_extension.dart';
-import 'color_utils.dart';
+import 'package:hmi_widgets/src/theme/color_utils.dart';
 ///
 final lightOldTheme = ThemeData(
   brightness: Brightness.light,
@@ -32,12 +32,12 @@ final lightOldTheme = ThemeData(
   cardTheme: const CardThemeData(
     elevation: 6.0,
   ),
-  floatingActionButtonTheme: FloatingActionButtonThemeData(
-    backgroundColor: const Color(0xffEEF1EF),
-    foregroundColor: const Color(0xff7C987F),
+  floatingActionButtonTheme: const FloatingActionButtonThemeData(
+    backgroundColor: Color(0xffEEF1EF),
+    foregroundColor: Color(0xff7C987F),
   ),
-  tabBarTheme: TabBarThemeData(
-    indicatorColor: const Color(0xff84E4B7),
+  tabBarTheme: const TabBarThemeData(
+    indicatorColor: Color(0xff84E4B7),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
@@ -45,11 +45,11 @@ final lightOldTheme = ThemeData(
       foregroundColor: const Color(0xff3B3B3B),
     ),
   ),
-  popupMenuTheme: PopupMenuThemeData(
-    color: const Color(0xff98BBFF),
+  popupMenuTheme: const PopupMenuThemeData(
+    color: Color(0xff98BBFF),
     textStyle: TextStyle(
       fontSize: 18,
-      color: const Color(0xff3B3B3B),
+      color: Color(0xff3B3B3B),
     ),
   ),
   menuTheme: MenuThemeData(

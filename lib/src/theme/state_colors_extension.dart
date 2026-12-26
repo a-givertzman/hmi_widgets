@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/src/core/colors/state_colors.dart';
 import 'package:hmi_widgets/src/theme/app_theme_colors_extension.dart';
 
@@ -35,7 +35,7 @@ class StateColorsExtension extends ThemeExtension<StateColorsExtension> {
   ThemeExtension<StateColorsExtension> copyWith({
     StateColors? alarmColors,
   }) => StateColorsExtension(
-    stateColors: alarmColors ?? this.stateColors,
+    stateColors: alarmColors ?? stateColors,
   );
   //
   @override

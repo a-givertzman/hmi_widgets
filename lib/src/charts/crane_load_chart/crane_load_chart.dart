@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:collection';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/swl_data_cache.dart';
 import 'crane_load_chart_legend_widget.dart';

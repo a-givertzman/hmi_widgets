@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Возвращает тот же цвет, 
 ///   но темнее если 0 < shift < 1.0,

@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:hmi_core/hmi_core_result.dart';
 import 'package:hmi_widgets/src/core/builders/async_snapshot_builder_widget.dart';
 ///

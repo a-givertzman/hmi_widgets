@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_chart_legend_data.dart';
 import 'fake_legend_json.dart';

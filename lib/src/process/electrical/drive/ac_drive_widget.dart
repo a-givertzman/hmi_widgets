@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_core/hmi_core.dart';
 import 'package:hmi_widgets/src/indicators/status_indicators/dps_icon_indicator.dart';
 import 'package:hmi_widgets/src/indicators/status_indicators/invalid_status_indicator.dart';

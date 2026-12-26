@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 ///
 /// Conditionally wraps child with parent
 class ConditionalParentWidget extends StatelessWidget {

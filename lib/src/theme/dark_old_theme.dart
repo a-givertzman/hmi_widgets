@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/src/core/colors/alarm_colors.dart';
 import 'package:hmi_widgets/src/core/colors/gradient_colors.dart';
 import 'package:hmi_widgets/src/core/colors/state_colors.dart';
 import 'package:hmi_widgets/src/theme/alarm_colors_extension.dart';
 import 'package:hmi_widgets/src/theme/chart_colors_extension.dart';
 import 'package:hmi_widgets/src/theme/state_colors_extension.dart';
-import 'color_utils.dart';
+import 'package:hmi_widgets/src/theme/color_utils.dart';
 ///
 final darkOldTheme = ThemeData(
   brightness: Brightness.dark,
@@ -16,28 +16,28 @@ final darkOldTheme = ThemeData(
   primaryColorDark: colorShiftLightness(const Color(0xFF91B4F8), 0.6),
   canvasColor: const Color(0xFF313131),
   cardColor: const Color(0xFF3B3B3B),
-  colorScheme: ColorScheme(
+  colorScheme: const ColorScheme(
     brightness: Brightness.dark,
-    primary: const Color(0xFF91B4F8),
-    onPrimary: const Color(0xFF242527),
-    secondary: const Color(0xFFC3ABF8),
-    onSecondary: const Color(0xFF242527),
-    tertiary: const Color(0xFFB0B1AC),
-    onTertiary: const Color(0xFF2B2B2B),
-    surface: const Color(0xFF3B3B3B),
+    primary: Color(0xFF91B4F8),
+    onPrimary: Color(0xFF242527),
+    secondary: Color(0xFFC3ABF8),
+    onSecondary: Color(0xFF242527),
+    tertiary: Color(0xFFB0B1AC),
+    onTertiary: Color(0xFF2B2B2B),
+    surface: Color(0xFF3B3B3B),
     onSurface: Colors.white,
-    error: const Color(0xFFF9A880),
+    error: Color(0xFFF9A880),
     onError: Colors.white,
   ),
   cardTheme: const CardThemeData(
     elevation: 6.0,
   ),
-  floatingActionButtonTheme: FloatingActionButtonThemeData(
-    backgroundColor: const Color(0xFF3B3B3B),
-    foregroundColor: const Color(0xFF91B4F8),
+  floatingActionButtonTheme: const FloatingActionButtonThemeData(
+    backgroundColor: Color(0xFF3B3B3B),
+    foregroundColor: Color(0xFF91B4F8),
   ),
-  tabBarTheme: TabBarThemeData(
-    indicatorColor: const Color(0xFF84E4B7),
+  tabBarTheme: const TabBarThemeData(
+    indicatorColor: Color(0xFF84E4B7),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
     style: ElevatedButton.styleFrom(
@@ -45,11 +45,11 @@ final darkOldTheme = ThemeData(
       foregroundColor: const Color(0xFF2B2B2B),
     ),
   ),
-  popupMenuTheme: PopupMenuThemeData(
-    color: const Color(0xFFB0B1AC),
+  popupMenuTheme: const PopupMenuThemeData(
+    color: Color(0xFFB0B1AC),
     textStyle: TextStyle(
       fontSize: 18,
-      color: const Color(0xFF2B2B2B),
+      color: Color(0xFF2B2B2B),
     ),
   ),
   menuTheme: MenuThemeData(

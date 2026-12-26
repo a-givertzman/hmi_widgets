@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/swl_data_converter.dart';
 import 'converter_data.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/src/core/colors/gradient_colors.dart';
 ///
 class ChartColorsExtension extends ThemeExtension<ChartColorsExtension> {
@@ -14,7 +14,7 @@ class ChartColorsExtension extends ThemeExtension<ChartColorsExtension> {
   }) => ChartColorsExtension(
     gradientColors: gradient != null
       ? GradientColors(gradient: gradient)
-      : this.gradientColors,
+      : gradientColors,
   );
   //
   @override

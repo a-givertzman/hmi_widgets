@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_chart_data.dart';
 import 'package:hmi_widgets/src/charts/crane_load_chart/crane_load_chart_legend_data.dart';
 import 'package:hmi_widgets/src/core/lazy_loadable.dart';
